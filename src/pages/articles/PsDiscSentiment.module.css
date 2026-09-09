@@ -30,6 +30,10 @@
   color: #d42e86;
 }
 
+:root[data-theme='dark'] .tryit {
+  color: #2e9bff;
+}
+
 .introShot {
   display: block;
   width: 100%;
@@ -43,6 +47,9 @@
   margin-top: var(--sp-7);
   text-transform: uppercase;
   letter-spacing: 3px;
+  /* PlayStation blue, which clears 4.5:1 on the light background but only
+     manages 3.83:1 on the dark one. The dark theme takes the lighter tint that
+     already appears in the shape marks below. */
   color: #0070d1;
   padding-bottom: var(--sp-2);
   border-bottom: 1px solid var(--border);

@@ -47,7 +47,14 @@
   --r-l: 16px;
 
   --wrap: 1104px;
+  /* Container for a case study: wide enough that a Power BI capture is still
+     readable inside it. */
   --prose: 46rem;
+  /* Measure for running text. 46rem sets roughly 95 characters per line, which
+     is past the point where the eye reliably finds the next line; this lands
+     near 75. Figures and tables keep the full container width, so the text
+     column is narrower than the images by design. */
+  --measure: 36rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -1,24 +1,20 @@
-import { Download, Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Link } from 'react-router';
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons';
 import PipelineHero from '../components/PipelineHero';
 import KpiTile from '../components/KpiTile';
 import Panel from '../components/Panel';
+import ProjectCard from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import { useSeo } from '../hooks/useSeo';
+import { ABOUT, CREDENTIALS_PREVIEW, EXPERIENCE, PAGES, PRACTICE, SITE } from '../data/site';
+import { homeFeatured } from '../data/projects';
 import s from './Home.module.css';
 
-const INTERESTS: Array<{ label: string; tone: 'ml' | 'ba' | 'web' | 'none' }> = [
-  { label: 'Data Science', tone: 'ba' },
-  { label: 'Data & Business Analytics', tone: 'ba' },
-  { label: 'Machine Learning & Deep Learning', tone: 'ml' },
-  { label: 'Cutting-edge Artificial Intelligence', tone: 'ml' },
-  { label: 'Software Development', tone: 'web' },
-  { label: 'FinTech', tone: 'none' },
-];
+const DISCIPLINES = ['Data Science', 'Business Intelligence', 'Data Engineering', 'AI'];
 
 export default function Home() {
-  useSeo(undefined, 'Portfolio of Abdullah Alshammari: machine learning, analytics dashboards, and decision-ready insights.');
+  useSeo(PAGES.home.title, PAGES.home.description);
 
   return (
     <main id="main" tabIndex={-1} className="wrap">
@@ -27,11 +23,20 @@ export default function Home() {
             instead of above it, so the page still leads with who this is. */}
         <div className={s.heroGrid}>
           <p className={`eyebrow ${s.heroEyebrow}`}>
-            portfolio <b>·</b> data science &amp; ai <b>·</b> riyadh
+            portfolio <b>·</b> data &amp; ai <b>·</b> riyadh
           </p>
           <div className={s.identity}>
-            <h1 className={s.name}>Abdullah Alshammari</h1>
-            <p className={s.subtitle}>Data Scientist</p>
+            <h1 className={s.name}>{SITE.name}</h1>
+            {/* One static line. Each discipline is its own span so a narrow
+                screen breaks at a separator rather than inside a name. */}
+            <p className={s.subtitle}>
+              {DISCIPLINES.map((d, i) => (
+                <span key={d} className={s.discipline}>
+                  {i > 0 && <b aria-hidden="true">·</b>}
+                  {d}
+                </span>
+              ))}
+            </p>
           </div>
           <div className={s.portraitFrame}>
             <img
@@ -43,19 +48,23 @@ export default function Home() {
             />
           </div>
           <div className={s.rest}>
+            <p className={s.pitch}>
+              I build decision-ready data solutions, from reliable data foundations and analytical models to
+              dashboards and applied AI.
+            </p>
             <p className={s.meta}>
-              Computer Science at King Saud University <b>·</b> GPA 4.87/5.00, First Honors{' '}
-              <b>·</b> Riyadh or remote <b>·</b> <b>Available now</b>
+              Computer Science Graduate <b>·</b> King Saud University <b>·</b> <b>First-Class Honors</b>{' '}
+              <b>·</b> Riyadh, Saudi Arabia <b>·</b> Open to graduate and entry-level opportunities
             </p>
             <div className={s.ctas}>
-              <Link to="/projects" className={s.btn}>
-                Read the case studies
+              <Link to="/#selected-work" className={s.btn}>
+                Explore Selected Work
               </Link>
-              <a href="/docs/Abdullah_Alshammari_CV.pdf" className={`${s.btn} ${s.btnGhost}`} download>
-                <Download size={16} aria-hidden="true" /> Download CV (PDF)
-              </a>
+              <Link to="/cv" className={`${s.btn} ${s.btnGhost}`}>
+                View CV
+              </Link>
               <a
-                href="https://github.com/Abdu114hf16"
+                href={SITE.github}
                 className={`${s.btn} ${s.btnGhost}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -63,20 +72,17 @@ export default function Home() {
                 <GithubIcon size={16} aria-hidden /> GitHub
               </a>
             </div>
+            {/* No phone number. It belongs in an application, not in public
+                HTML that scrapers read. */}
             <ul className={s.contact}>
               <li>
-                <a href="mailto:abdullah.tecch@gmail.com">
-                  <Mail size={16} aria-hidden="true" /> abdullah.tecch@gmail.com
+                <a href={`mailto:${SITE.email}`}>
+                  <Mail size={16} aria-hidden="true" /> {SITE.email}
                 </a>
               </li>
               <li>
-                <a href="tel:+966538845755">
-                  <Phone size={16} aria-hidden="true" /> 0538845755
-                </a>
-              </li>
-              <li>
-                <a href="https://linkedin.com/in/alshammaridev" target="_blank" rel="noopener noreferrer">
-                  <LinkedinIcon size={16} aria-hidden /> Abdullah Alshammari
+                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                  <LinkedinIcon size={16} aria-hidden /> LinkedIn
                 </a>
               </li>
             </ul>
@@ -89,53 +95,121 @@ export default function Home() {
 
       <Reveal>
         <div className={s.kpis}>
-          <KpiTile label="GPA · KSU" to={4.87} decimals={2} caption="of 5.00 · First Honors" ring={4.87 / 5} />
           <KpiTile
-            label="Best model R²"
+            label="GPA · KSU"
+            to={4.87}
+            decimals={2}
+            caption="of 5.00 · First-Class Honors"
+            ring={4.87 / 5}
+            href="/cv#education"
+          />
+          <KpiTile
+            label="Financing scenarios"
+            to={12}
+            caption="Liquidity and break-even analysis"
+            href="/projects/real-estate-liquidity-scenario-analysis"
+          />
+          <KpiTile
+            label="Best holdout R²"
             to={0.91}
             decimals={2}
-            caption="variance explained, unseen data"
-            spark={[62, 66, 64, 70, 73, 71, 76, 80, 79, 84, 88, 91]}
+            caption="Medical-cost prediction"
+            ring={0.91}
+            href="/projects/medical-cost-prediction"
           />
           <KpiTile
-            label="Reactions scored"
-            to={56677}
-            caption="multilingual NLP sentiment"
-            spark={[8, 22, 18, 30, 34, 31, 38, 42, 47, 45, 52, 57]}
+            label="Documents indexed"
+            to={209527}
+            caption="Boolean retrieval in &lt;100 &#181;s"
+            href="/projects/boolean-search-engine"
           />
-          <KpiTile label="Certifications" to={4} caption="ML · Analytics · BI · Cloud" />
         </div>
       </Reveal>
 
       <Reveal>
-        <Panel eyebrow="mission brief" title="About Me">
+        <Panel id="selected-work" eyebrow="selected evidence" title="Work Across the Data Lifecycle">
+          <p className={s.sectionLede}>
+            Selected projects demonstrating how I prepare and structure data, build analytical and
+            machine-learning solutions, and communicate findings for practical decisions.
+          </p>
+          <div className={s.work}>
+            {homeFeatured.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+          <p className={s.more}>
+            <Link to="/projects">See all case studies</Link>
+          </p>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel id="experience" eyebrow="professional experience" title={EXPERIENCE.role}>
+          <p className={s.org}>
+            {EXPERIENCE.org} <b>·</b> {EXPERIENCE.place} <b>·</b> {EXPERIENCE.period}
+          </p>
+          <ul className={s.bullets}>
+            {EXPERIENCE.bullets.map((b) => (
+              <li key={b.slice(0, 24)}>{b}</li>
+            ))}
+          </ul>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel eyebrow="profile" title="About Me">
           <div className={s.prose}>
-            <p>
-              First-Honors Computer Science student at King Saud University. I turn raw, messy data into clear
-              answers that help people make better decisions. That means cleaning and organizing data, building
-              dashboards that show what is happening at a glance, and turning insights into practical
-              recommendations a business can act on.
-            </p>
-            <p>
-              Machine learning is my strong suit, and I apply it to almost any kind of problem: predicting future
-              outcomes like cost or demand, grouping similar customers or products to reveal hidden patterns,
-              sorting items into categories, and spotting the unusual cases that need attention. Whatever the
-              question, I can shape data into a model that answers it.
-            </p>
+            {ABOUT.map((para) => (
+              <p key={para.slice(0, 24)}>{para}</p>
+            ))}
           </div>
         </Panel>
       </Reveal>
 
       <Reveal>
-        <Panel eyebrow="legend" title="Interests">
-          <ul className={s.legend}>
-            {INTERESTS.map((it) => (
-              <li key={it.label} className={s.legendItem} data-tone={it.tone}>
-                <span className={s.legendDot} aria-hidden="true" />
-                {it.label}
+        <Panel eyebrow="capability map" title="Areas of Practice">
+          <ul className={s.practice}>
+            {PRACTICE.map((a) => (
+              <li key={a.title} className={s.area} data-tone={a.tone}>
+                <span className={s.areaDot} aria-hidden="true" />
+                <h3 className={s.areaTitle}>{a.title}</h3>
+                <p className={s.areaBody}>{a.body}</p>
               </li>
             ))}
           </ul>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel eyebrow="validation" title="Credentials">
+          <ul className={s.creds}>
+            {CREDENTIALS_PREVIEW.map((c) => (
+              <li key={c.title}>
+                <span className={s.credTitle}>{c.title}</span>
+                <span className={s.credOrg}>{c.org}</span>
+              </li>
+            ))}
+          </ul>
+          <p className={s.more}>
+            <Link to="/cv#credentials">View all credentials</Link>
+          </p>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel eyebrow="next step" title="Open to Graduate and Entry-Level Roles">
+          <p className={s.sectionLede}>
+            If your team works on data foundations, analytics, machine learning, or applied AI, I would be glad
+            to hear about it.
+          </p>
+          <div className={s.ctas}>
+            <Link to="/contact" className={s.btn}>
+              Get in touch
+            </Link>
+            <Link to="/cv" className={`${s.btn} ${s.btnGhost}`}>
+              View CV
+            </Link>
+          </div>
         </Panel>
       </Reveal>
     </main>

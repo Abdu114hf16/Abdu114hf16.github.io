@@ -33,6 +33,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: var(--sp-3);
   font-family: var(--font-mono);
   font-size: var(--fs-3);
@@ -131,7 +132,7 @@
   transform: rotate(12deg);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .bar {
     gap: var(--sp-3);
   }
@@ -143,30 +144,40 @@
   .link {
     font-size: var(--fs-1);
     letter-spacing: 0.05em;
-    padding: var(--sp-1) var(--sp-2);
+    padding: var(--sp-2);
   }
 }
 
-/* Tiny screens: the brand collapses to its status dot so all links + the
-   theme toggle stay on-screen. */
-@media (max-width: 430px) {
-  .brandText {
-    display: none;
+/* Five destinations do not fit beside the wordmark on a phone. Measured at
+   320px they need roughly 370px, so rather than shrink type that is already at
+   the smallest step, the row wraps: brand and theme keep the top line, the
+   links take the one below at full width. Nothing is hidden behind a menu
+   button, and the page never scrolls sideways. */
+@media (max-width: 560px) {
+  .bar {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+    padding-top: var(--sp-3);
+    padding-bottom: var(--sp-3);
   }
 
-  /* Collapsed, the link is an 8px dot, well under the 24px WCAG 2.2 minimum.
-     The padding grows the target to 40x44 and the matching negative margin
-     cancels it back out, so the dot itself does not move. */
-  .brand {
-    min-height: 44px;
-    padding: 0 var(--sp-5);
-    margin-left: calc(-1 * var(--sp-5));
+  .theme {
+    margin-left: auto;
   }
 
   .links {
-    margin-left: 0;
-    flex: 1;
-    justify-content: space-evenly;
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: var(--sp-1);
+  }
+
+  /* The underline sits on the bar's bottom edge on wide screens; on its own
+     row it belongs under the label itself. */
+  .active::after {
+    bottom: 0;
   }
 }
 

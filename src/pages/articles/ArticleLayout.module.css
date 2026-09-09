@@ -43,7 +43,7 @@
   border-radius: var(--r-l);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-2);
-  margin-bottom: var(--sp-3);
+  margin: var(--sp-3) 0 var(--sp-3);
 }
 
 .section {
@@ -189,4 +189,356 @@
   background: var(--panel-2);
   color: var(--text);
   border: 1px solid var(--border-strong);
+}
+
+/* ── case-study shell ───────────────────────────────────────────────────── */
+
+.backRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+/* The canonical project name, for the write-ups whose h1 is an editorial
+   question. Keeps the name the rest of the site uses on the page itself, not
+   only in the tab title. */
+.canonical {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.heroMetrics {
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-6);
+}
+
+/* Running text sits on the shared measure; figures and tables keep the full
+   container width, which is what makes a Power BI capture readable at all. */
+.section p,
+.section ul,
+.section ol {
+  max-width: var(--measure);
+}
+
+/* ── executive summary ──────────────────────────────────────────────────── */
+
+.summary {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-5);
+  margin: var(--sp-5) 0 0;
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--panel);
+}
+
+.summary > div {
+  display: contents;
+}
+
+.summary dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: var(--sp-1);
+}
+
+.summary dd {
+  margin: 0;
+  font-size: var(--fs-3);
+  line-height: 1.6;
+}
+
+/* ── business question ──────────────────────────────────────────────────── */
+
+.question {
+  max-width: var(--measure);
+  margin: var(--sp-5) 0;
+  padding: var(--sp-5) var(--sp-6);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+  background: var(--panel);
+  font-family: var(--font-display);
+  font-size: var(--fs-5);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.questionLabel {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── process ────────────────────────────────────────────────────────────── */
+
+.steps {
+  max-width: var(--measure);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 var(--sp-5) var(--sp-7);
+  border-left: 1px solid var(--border);
+  margin-left: var(--sp-4);
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  transform: translateX(-50%);
+  width: 1.9rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* ── findings ───────────────────────────────────────────────────────────── */
+
+.finding {
+  display: flex;
+  gap: var(--sp-5);
+  max-width: var(--measure);
+  margin-top: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--panel);
+}
+
+.findingN {
+  font-family: var(--font-mono);
+  font-size: var(--fs-6);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--muted);
+  flex: none;
+}
+
+.findingTag {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.observed {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-3);
+  line-height: 1.6;
+}
+
+.meaning {
+  margin: 0;
+  padding-top: var(--sp-4);
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-3);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── limitations ────────────────────────────────────────────────────────── */
+
+/* Every analytical write-up ends here, in the same place and the same shape,
+   so the section reads as part of the method rather than as a disclaimer
+   someone was forced to add. */
+.limits {
+  margin-top: var(--sp-7);
+  padding: var(--sp-5) var(--sp-6);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cat-ba);
+  border-radius: var(--r-m);
+  background: var(--panel);
+}
+
+.limitsTitle {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-5);
+  border: 0;
+  padding: 0;
+}
+
+.limits ul {
+  margin: 0;
+  padding-left: var(--sp-6);
+  max-width: var(--measure);
+}
+
+.limits li {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-3);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.limits li:last-child {
+  margin-bottom: 0;
+}
+
+.note {
+  max-width: var(--measure);
+  margin: var(--sp-5) 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-m);
+  font-size: var(--fs-3);
+  color: var(--text);
+}
+
+/* ── comparison table ───────────────────────────────────────────────────── */
+
+.tableWrap {
+  overflow-x: auto;
+  margin: var(--sp-5) 0 var(--sp-6);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-3);
+}
+
+.table caption {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: var(--sp-3);
+}
+
+.table th,
+.table td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 620;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row the write-up argues for. A tinted background alone would be colour
+   as the only channel, so the left rule and the bolder figures carry it too,
+   and a screen reader gets the word "selected". */
+.pick {
+  background: var(--panel);
+}
+
+.pick th[scope='row'] {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--sp-3);
+}
+
+.pick td {
+  font-weight: 620;
+  color: var(--text);
+}
+
+/* ── figures ────────────────────────────────────────────────────────────── */
+
+.figure {
+  margin: var(--sp-5) 0 var(--sp-6);
+}
+
+.figure .shot {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: var(--sp-3);
+  max-width: var(--measure);
+  font-size: var(--fs-2);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Inline SVG rather than an exported image: it stays sharp at any width, it
+   reads from the theme tokens so it is correct in both themes, and it adds no
+   request. */
+.diagram {
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-m);
+  background: var(--panel);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1) 0;
+  }
+
+  .summary > div {
+    display: block;
+    margin-bottom: var(--sp-4);
+  }
+
+  .finding {
+    gap: var(--sp-4);
+    padding: var(--sp-5) var(--sp-5);
+  }
 }

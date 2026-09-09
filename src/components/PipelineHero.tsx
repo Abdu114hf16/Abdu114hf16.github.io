@@ -32,14 +32,16 @@ const MODEL_PTS: Array<[number, number]> = [
  * screens, and as a real HTML list on narrow ones. The labels live inside a
  * 920-unit viewBox, so they scale with the graphic: at a 345px render width
  * they land near 4.3px and the sentence becomes a smear. Below 760px the SVG
- * labels are hidden and the list takes over at a fixed, readable size. Three
+ * labels are hidden and the list takes over at a fixed, readable size. Five
  * labels cannot share one row legibly on a phone at any font size, so the list
  * wraps instead of shrinking.
  */
 const STAGES: Array<{ no: string; label: string; x: number; delay: number }> = [
-  { no: '01', label: 'raw', x: 160, delay: 700 },
-  { no: '02', label: 'clean · transform', x: 413, delay: 1500 },
-  { no: '03', label: 'model → decide', x: 670, delay: 2600 },
+  { no: '01', label: 'source', x: 150, delay: 700 },
+  { no: '02', label: 'validate', x: 413, delay: 1500 },
+  { no: '03', label: 'model', x: 560, delay: 2300 },
+  { no: '04', label: 'communicate', x: 716, delay: 2700 },
+  { no: '05', label: 'decide', x: 866, delay: 3100 },
 ];
 
 const dl = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
@@ -51,7 +53,7 @@ export default function PipelineHero() {
         className={s.svg}
         viewBox="0 0 920 264"
         role="img"
-        aria-label="Animated pipeline: raw scattered data is cleaned and transformed into an ordered model line that ends in a decision"
+        aria-label="Process: collect data, validate quality, build a model, communicate findings, and support a decision."
       >
         {/* raw, noisy points */}
         {RAW.map(([x, y], i) => (

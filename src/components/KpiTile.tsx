@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router';
 import s from './KpiTile.module.css';
 
 interface Props {
@@ -7,10 +9,10 @@ interface Props {
   decimals?: number;
   format?: (n: number) => string;
   caption: string;
-  /** 12-point decorative trend; de-emphasis hue, last point in accent. */
-  spark?: number[];
-  /** 0..1 progress ring (e.g. GPA / 5). */
+  /** 0..1 progress ring, for a value with a real, stated maximum. */
   ring?: number;
+  /** Where the evidence behind the number lives. */
+  href?: string;
 }
 
 const nf = (decimals: number) => (n: number) =>
@@ -50,24 +52,6 @@ function useCountUp(to: number, started: boolean, decimals: number) {
   return value;
 }
 
-function Spark({ data }: { data: number[] }) {
-  const w = 88;
-  const h = 26;
-  const min = Math.min(...data);
-  const span = Math.max(...data) - min || 1;
-  const pts = data.map((v, i) => [
-    (i / (data.length - 1)) * (w - 8) + 4,
-    h - 4 - ((v - min) / span) * (h - 8),
-  ]);
-  const [lx, ly] = pts[pts.length - 1];
-  return (
-    <svg className={s.spark} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-      <polyline className={s.sparkLine} points={pts.map((p) => p.join(',')).join(' ')} />
-      <circle className={s.sparkDot} cx={lx} cy={ly} r="3" />
-    </svg>
-  );
-}
-
 function Ring({ frac }: { frac: number }) {
   const r = 21;
   const c = 2 * Math.PI * r;
@@ -86,7 +70,7 @@ function Ring({ frac }: { frac: number }) {
   );
 }
 
-export default function KpiTile({ label, to, decimals = 0, format, caption, spark, ring }: Props) {
+export default function KpiTile({ label, to, decimals = 0, format, caption, ring, href }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   const value = useCountUp(to, started, decimals);
@@ -113,15 +97,32 @@ export default function KpiTile({ label, to, decimals = 0, format, caption, spar
     return () => io.disconnect();
   }, []);
 
-  return (
-    <div ref={ref} className={s.tile}>
+  const body: ReactNode = (
+    <>
       <p className={s.label}>{label}</p>
       <div className={s.row}>
         <span className={s.value}>{fmt(value)}</span>
         {ring !== undefined && <Ring frac={ring} />}
-        {spark && <Spark data={spark} />}
       </div>
-      <p className={s.caption}>{caption}</p>
+      <p className={s.caption}>
+        {caption}
+        {href && <ArrowUpRight className={s.go} size={15} aria-hidden="true" />}
+      </p>
+    </>
+  );
+
+  return (
+    <div ref={ref} className={s.tile}>
+      {/* The whole tile is the target when there is evidence to link to. Its
+          accessible name comes from the label, the value and the caption
+          together, which is the sentence a screen-reader user needs anyway. */}
+      {href ? (
+        <Link className={s.link} to={href}>
+          {body}
+        </Link>
+      ) : (
+        body
+      )}
     </div>
   );
 }

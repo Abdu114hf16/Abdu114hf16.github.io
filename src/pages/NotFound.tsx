@@ -1,8 +1,12 @@
 import { Link } from 'react-router';
 import { useSeo } from '../hooks/useSeo';
+import { pageTitle } from '../data/site';
 
 export default function NotFound() {
-  useSeo('Page not found');
+  useSeo(
+    pageTitle('Page not found'),
+    'That page does not exist. Browse the case studies or head back to the home page.',
+  );
   return (
     <main id="main" tabIndex={-1} className="wrap" style={{ paddingTop: '4rem', minHeight: '50vh' }}>
       <p className="eyebrow">

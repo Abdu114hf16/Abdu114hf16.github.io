@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { loadDashData, type DashData } from './data';
 import { useSeo } from '../../hooks/useSeo';
+import { PAGES } from '../../data/site';
 import s from './PsDashboard.module.css';
 
 /* ── the project's own PS-brand theming (kept verbatim from the original) ── */
@@ -47,7 +48,7 @@ function Marks() {
 }
 
 export default function PsDashboard() {
-  useSeo('PlayStation Disc Sentiment - Interactive Dashboard');
+  useSeo(PAGES.dashboard.title, PAGES.dashboard.description);
   const [data, setData] = useState<DashData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [f, setF] = useState<Filters>({ sent: null, day: null, lang: null });

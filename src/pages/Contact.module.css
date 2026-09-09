@@ -54,6 +54,14 @@
   overflow-wrap: anywhere;
 }
 
+/* Each of these is the whole content of its row rather than a link inside a
+   sentence, so the 24px minimum applies to it. */
+.info dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .success {
   padding: var(--sp-4) var(--sp-5);
   border: 1px solid color-mix(in srgb, var(--pos) 55%, var(--border));
@@ -179,4 +187,11 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* Disabled only for the moment between the click and the navigation, so this
+   never has to read as a permanently dead control. */
+.submit:disabled {
+  cursor: progress;
+  filter: brightness(0.9);
 }

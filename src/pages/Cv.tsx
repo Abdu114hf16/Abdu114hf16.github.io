@@ -1,78 +1,52 @@
-import { Award, Download, ExternalLink } from 'lucide-react';
+import { Award, ExternalLink, Printer } from 'lucide-react';
 import Panel from '../components/Panel';
 import Reveal from '../components/Reveal';
 import { useSeo } from '../hooks/useSeo';
+import { CREDENTIALS, EDUCATION, EXPERIENCE, LANGUAGES, PAGES, PROFILE, SITE, SKILLS } from '../data/site';
 import s from './Cv.module.css';
 
-const SKILLS: Array<{ group: string; items: string }> = [
-  {
-    group: 'programming languages',
-    items: 'Python, SQL, Java, C, JavaScript, HTML, CSS, CUDA',
-  },
-  {
-    group: 'data science & business intelligence',
-    items:
-      'Supervised & Unsupervised Machine Learning, Deep Learning, Classification, Clustering, Regression, EDA, Optimization, Statistical Analysis, Predictive Analytics, Data Collection and Ingestion, Data Cleaning, Data Transformation, Data Modeling, Visualization, Time-Series Analysis, scikit-learn, PyTorch, pandas, NumPy, Matplotlib',
-  },
-  {
-    group: 'tools',
-    items: 'Power BI, Git/GitHub, Jupyter Notebook, MS Office, VS Code, PyCharm, Eclipse',
-  },
-];
-
-const CERTS = [
-  {
-    href: 'https://coursera.org/share/b4f3772ade9c05f85cf140091528ced5',
-    title: 'Machine Learning Specialization',
-    org: 'DeepLearning.AI & Stanford University',
-  },
-  {
-    href: 'https://coursera.org/share/e2e4fdf9382b0e83b6b830387cc7b381',
-    title: 'Google Data Analytics Professional Certificate',
-    org: 'Google',
-  },
-  {
-    href: 'https://www.udacity.com/certificate/e/97af985c-03a5-11f1-b770-a384c7609781',
-    title: 'Business Intelligence Analytics Nanodegree',
-    org: 'Udacity',
-  },
-  {
-    href: 'https://coursera.org/share/cfc0e4066f9145c48f14b177e8ca8941',
-    title: 'IBM Cloud Computing',
-    org: 'IBM',
-  },
+const SPEC: Array<{ term: string; value: string }> = [
+  { term: 'Target paths', value: SITE.disciplines },
+  { term: 'Level', value: 'Graduate and entry-level' },
+  { term: 'Location', value: `${SITE.location} · Open to relevant opportunities` },
 ];
 
 export default function Cv() {
-  useSeo('CV', 'CV of Abdullah Alshammari: education, technical skills, certifications, and languages.');
+  useSeo(PAGES.cv.title, PAGES.cv.description);
 
   return (
     <main id="main" tabIndex={-1} className="wrap">
       <section className={s.head}>
         <p className="eyebrow">
-          model card <b>·</b> abdullah alshammari
+          profile card <b>·</b> abdullah alshammari
         </p>
         <h1>CV</h1>
-        <p className={s.lede}>Abdullah Alshammari, Riyadh, Saudi Arabia</p>
-        {/* A model card states its intended use and how to deploy it. So does this. */}
+        <p className={s.lede}>
+          {SITE.name}, {SITE.location}
+        </p>
+        {/* The model-card framing stays, but the labels say what they mean.
+            "Intended use" and "deployment" are a joke a recruiter has to
+            decode before they can read the line. */}
         <dl className={s.spec}>
-          <div>
-            <dt>Intended use</dt>
-            <dd>Entry-level data science and analytics roles</dd>
-          </div>
-          <div>
-            <dt>Deployment</dt>
-            <dd>Riyadh or remote</dd>
-          </div>
-          <div>
-            <dt>Available</dt>
-            <dd>Now</dd>
-          </div>
+          {SPEC.map((row) => (
+            <div key={row.term}>
+              <dt>{row.term}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
         </dl>
+        {/* No PDF download. The old file no longer matches this page, and a
+            stale resume in a recruiter's inbox outlives any correction here.
+            Printing this page produces a current one; the print stylesheet in
+            base.css is what makes that a real answer rather than a fallback. */}
         <p className={s.actions}>
-          <a href="/docs/Abdullah_Alshammari_CV.pdf" className={s.dl} download>
-            <Download size={16} aria-hidden="true" /> Download CV (PDF)
-          </a>
+          <button type="button" className={s.print} onClick={() => window.print()}>
+            <Printer size={16} aria-hidden="true" /> Print or save as PDF
+          </button>
+          <span className={s.pdfNote}>
+            The downloadable PDF is being rebuilt to match this page. Until it is, this page is the current
+            version.
+          </span>
         </p>
         <blockquote className={s.quote}>
           "The future of Saudi Arabia is not dependent on oil but on the minds of our people and their ability to
@@ -82,23 +56,50 @@ export default function Cv() {
       </section>
 
       <Reveal>
-        <Panel eyebrow="education" title="Education">
+        <Panel eyebrow="profile" title="Summary">
+          <div className={s.prose}>
+            {PROFILE.map((para) => (
+              <p key={para.slice(0, 24)}>{para}</p>
+            ))}
+          </div>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel id="experience" eyebrow="experience" title={EXPERIENCE.role}>
+          <p className={s.org}>
+            {EXPERIENCE.org} <b>·</b> {EXPERIENCE.place} <b>·</b> {EXPERIENCE.period}
+          </p>
+          <ul className={s.bullets}>
+            {EXPERIENCE.bullets.map((b) => (
+              <li key={b.slice(0, 24)}>{b}</li>
+            ))}
+          </ul>
+        </Panel>
+      </Reveal>
+
+      <Reveal>
+        <Panel id="education" eyebrow="education" title="Education">
           <div className={s.edu}>
             <div>
-              <p className={s.eduName}>King Saud University (KSU)</p>
-              <p className={s.eduLine}>Bachelor of Science in Computer Science</p>
-              <p className={s.eduLine}>Riyadh, Saudi Arabia</p>
+              <p className={s.eduName}>{EDUCATION.degree}</p>
+              <p className={s.eduLine}>
+                {EDUCATION.school} <b>·</b> {EDUCATION.place}
+              </p>
+              <p className={s.eduLine}>
+                Awarded {EDUCATION.awarded} <b>·</b> {EDUCATION.honors}
+              </p>
             </div>
             <div className={s.gpa}>
-              <span className={s.gpaValue}>4.87</span>
-              <span className={s.gpaCap}>GPA / 5.0</span>
+              <span className={s.gpaValue}>{EDUCATION.gpaValue}</span>
+              <span className={s.gpaCap}>GPA / {EDUCATION.gpaMax.toFixed(1)}</span>
             </div>
           </div>
         </Panel>
       </Reveal>
 
       <Reveal>
-        <Panel eyebrow="features" title="Technical Skills">
+        <Panel eyebrow="capabilities" title="Skills">
           <dl className={s.skills}>
             {SKILLS.map((g) => (
               <div key={g.group} className={s.skillRow}>
@@ -111,20 +112,33 @@ export default function Cv() {
       </Reveal>
 
       <Reveal>
-        <Panel eyebrow="validation" title="Certifications">
+        <Panel id="credentials" eyebrow="validation" title="Certifications & Professional Development">
           <ul className={s.certs}>
-            {CERTS.map((c) => (
-              <li key={c.href}>
-                <a href={c.href} target="_blank" rel="noopener noreferrer" className={s.cert}>
+            {CREDENTIALS.map((c) => {
+              const body = (
+                <>
                   <Award size={18} className={s.certIcon} aria-hidden="true" />
                   <span className={s.certBody}>
                     <span className={s.certTitle}>{c.title}</span>
                     <span className={s.certOrg}>{c.org}</span>
                   </span>
-                  <ExternalLink size={15} className={s.certExt} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
+                  {/* The icon is the promise of a working credential page, so
+                      it only appears where a URL has actually been checked. */}
+                  {c.href && <ExternalLink size={15} className={s.certExt} aria-hidden="true" />}
+                </>
+              );
+              return (
+                <li key={c.title}>
+                  {c.href ? (
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className={s.cert}>
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={s.cert}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Panel>
       </Reveal>
@@ -139,14 +153,12 @@ export default function Cv() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Arabic</td>
-                <td>Native</td>
-              </tr>
-              <tr>
-                <td>English</td>
-                <td>Professional Working</td>
-              </tr>
+              {LANGUAGES.map((l) => (
+                <tr key={l.language}>
+                  <td>{l.language}</td>
+                  <td>{l.level}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </Panel>

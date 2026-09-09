@@ -42,44 +42,6 @@
   color: var(--muted);
 }
 
-/* sparkline: de-emphasis hue, current point in accent */
-/* Fixed width plus flex:none is what pushed this out of the card at 768px,
-   where four across leaves a 135px content box: the value measures 85px and the
-   gap 8, so an unshrinkable 88px SVG had 42px to fit into and drew across the
-   border into the next tile. A flex-basis lets it give way instead, and the
-   viewBox means it still renders correctly when it does. */
-.spark {
-  flex: 0 1 88px;
-  min-width: 0;
-  max-width: 88px;
-  height: 26px;
-}
-
-/* Below this the sparkline is a stub rather than a trend, and it is decoration,
-   so it goes entirely. Keyed to the card rather than the viewport on purpose:
-   the value's font size is fluid, so the card width and the text it must hold
-   both scale, and no single media query describes the point they stop fitting.
-   220px of card is 188px of content, against the 181px the pair needs. */
-@container (max-width: 220px) {
-  .spark {
-    display: none;
-  }
-}
-
-.sparkLine {
-  fill: none;
-  stroke: var(--faint);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.sparkDot {
-  fill: var(--muted);
-  stroke: var(--panel);
-  stroke-width: 2;
-}
-
 /* meter ring: unfilled track is a lighter step of the accent ramp */
 .ring {
   width: 46px;
@@ -100,4 +62,33 @@
   stroke-width: 5;
   stroke-linecap: round;
   transition: stroke-dashoffset 1.1s var(--ease-out);
+}
+
+/* A linked tile is a card-sized target, so the affordance has to be visible
+   without a hover: the caption carries a small corner arrow, and the border
+   answers on hover and on focus alike. */
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tile:has(.link) {
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.tile:has(.link:hover),
+.tile:has(.link:focus-visible) {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.go {
+  vertical-align: -2px;
+  margin-left: var(--sp-2);
+  color: var(--faint);
+}
+
+.link:hover .go {
+  color: var(--accent-text);
 }

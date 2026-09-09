@@ -1,144 +1,121 @@
-import ArticleLayout, { BtnRow, ResourceLink, Section, SrcCard, TechStack } from './ArticleLayout';
+import CaseStudy, {
+  Finding,
+  Limits,
+  Note,
+  Question,
+  Section,
+  Summary,
+  TechStack,
+} from './CaseStudy';
 import Gallery from '../../components/Gallery';
 
 export default function Eventia() {
   return (
-    <ArticleLayout
-      meta={{
-        title: 'Eventia',
-        seoTitle: 'Eventia',
-        lede: 'A centralized platform that runs the full event lifecycle, from official licensing to live analytics, for organizers, vendors, attendees and authorities.',
-        hero: { src: '/img/hero-eventia.webp', alt: 'Eventia platform interface', w: 1600, h: 896 },
-      }}
+    <CaseStudy
+      slug="eventia"
+      hero={{ src: '/img/hero-eventia.webp', alt: 'Eventia platform interface', w: 1600, h: 896 }}
     >
-      <BtnRow>
-        <ResourceLink kind="demo" href="https://www.eventia.software">
-          Visit Live Demo
-        </ResourceLink>
-      </BtnRow>
-
-      <Section title="Introduction">
-        <p>
-          Eventia is my graduation project, and the largest system I have built. It is an end-to-end platform for
-          the full event lifecycle: planning an event, getting it licensed, running it, keeping everyone involved
-          in touch, and reviewing how it went. Today that work is spread across spreadsheets, chat apps, separate
-          government portals and disconnected dashboards. Eventia pulls all of it, and every role that touches an
-          event, into one place. It runs live at{' '}
-          <a href="https://www.eventia.software" target="_blank" rel="noopener noreferrer">
-            eventia.software
-          </a>
-          .
-        </p>
+      <Section title="Executive summary">
+        <Summary
+          problem="Running an event means moving between spreadsheets, chat apps, a separate government licensing portal and disconnected dashboards, with no single record of where anything stands."
+          approach="One role-based platform over one data model, with the official licensing workflow built into the same system that manages the event."
+          result="A working platform covering planning, licensing, vendor and attendee coordination, messaging and analytics, deployed and reachable."
+          limitation="A graduation project delivered by a university team. It demonstrates the workflow end to end; it has not been operated at production scale."
+        />
+        <Note>
+          Eventia is a graduation project delivered by a university team. This write-up describes the system as
+          built. The individual split of responsibilities is not itemised here, because it has not been
+          documented in a form worth publishing as fact.
+        </Note>
       </Section>
 
-      <Section title="Problem Statement">
+      <Section title="Business question">
+        <Question>
+          Can one platform carry an event from official licensing through to live analytics, for organizers,
+          vendors, attendees and the authorities at the same time?
+        </Question>
+      </Section>
+
+      <Section title="The workflow, not the feature list">
         <p>
           An event passes through many hands before, during and after it happens. Organizers plan it, vendors
-          deliver parts of it, attendees take part, and authorities license it. Each group tends to work in its
-          own tool, so information is scattered, status is hard to track, and the compliance steps that make an
-          event legal happen far away from where the event is actually managed. The result is slow coordination,
-          duplicated effort and no single source of truth.
+          deliver parts of it, attendees take part, and an authority licenses it. Each group tends to work in its
+          own tool, so status is hard to track and the compliance steps that make an event legal happen far away
+          from where the event is actually managed.
+        </p>
+        <p>
+          Eventia's answer is that every role signs into a view shaped for it, with its own permissions, while
+          all of them read and write the same underlying records. Licensing is the part that matters most: the
+          platform walks an organizer through the official workflow of the Saudi Conventions and Exhibitions
+          General Authority inside the system that already holds the event, instead of sending them to a
+          separate portal and back.
+        </p>
+        <p>
+          Around that sit the supporting pieces. In-app messaging keeps the roles in sync, analytics turn
+          day-to-day activity into something an organizer can read, and an AI assistant answers questions that
+          would otherwise need a manual or a support desk. The assistant is one supporting feature among
+          several, not the product.
         </p>
       </Section>
 
-      <Section title="Solution">
+      <Section title="Data and access model">
         <p>
-          Eventia answers this with one role-based platform. Organizers, vendors, attendees and authorities each
-          sign in to an experience shaped for them, with the permissions and views that fit their part of the job,
-          while everyone shares the same underlying data.
-        </p>
-        <p>
-          Licensing is built in rather than bolted on. The platform guides an organizer through the official
-          licensing workflow of the Saudi Conventions and Exhibitions General Authority, step by step, so
-          compliance happens inside the same system that manages the event, instead of in a separate portal.
-        </p>
-        <p>
-          A Gemini-powered AI assistant supports users throughout, answering questions and offering the kind of
-          guidance that would otherwise need a manual or a support desk. In-app messaging keeps organizers,
-          vendors and authorities in sync, and analytics dashboards turn day-to-day activity into a clear picture
-          organizers can act on.
-        </p>
-        <p>
-          Under the hood, Eventia is a Django and Python application backed by a MySQL database, with the Gemini
-          API integrated for the assistant. The aim throughout was a single, coherent product rather than a stack
-          of disconnected tools.
+          The interesting engineering is the permission model. Four role types with genuinely different rights
+          over the same records means access has to be enforced at the data layer rather than by hiding buttons,
+          and that in turn shapes how the relational schema is organised: an event, its licence application, its
+          vendors and its attendees are related records with different visibility rather than one document.
         </p>
       </Section>
 
-      <Section title="Tech Stack">
-        <TechStack items={['Django', 'Python', 'MySQL', 'Gemini AI', 'Resend', 'JavaScript', 'HTML', 'CSS']} />
-      </Section>
-
-      <Section title="Key Features">
-        <p>A few of the pieces that make Eventia work as one system:</p>
-        <ul>
-          <li>Role-based access tailored to organizers, vendors, attendees and authorities.</li>
-          <li>A built-in official licensing workflow that handles compliance in-platform.</li>
-          <li>A Gemini-powered AI assistant for guidance and support.</li>
-          <li>In-app messaging that keeps every role in sync.</li>
-          <li>Analytics dashboards that turn activity into decisions.</li>
-        </ul>
-      </Section>
-
-      <Section title="Pictures">
+      <Section title="Screens">
         <Gallery
           items={[
-            { src: '/img/eventia-1.webp', alt: 'Eventia platform interface', w: 960, h: 1280 },
+            { src: '/img/eventia-1.webp', alt: 'Eventia platform interface showing the event view', w: 960, h: 1280 },
             { src: '/img/eventia-2.webp', alt: 'Eventia dashboard and management view', w: 960, h: 1280 },
           ]}
         />
       </Section>
 
-      <Section title="Conclusion">
-        <p>
-          Eventia took the messy, multi-tool reality of running an event and turned it into one coherent platform.
-          Bringing planning, licensing, communication and analytics together under role-based access was the
-          hardest and most rewarding part, and it is what makes the system feel like a single product rather than
-          a collection of features.
-        </p>
+      <Section title="Findings">
+        <Finding
+          n={1}
+          observed="Bringing licensing inside the platform removed the step where an organizer leaves the system and returns with a status nobody else can see."
+          meaning="The compliance workflow was the integration worth building. It is the point where information was being lost, not merely a feature that was missing."
+        />
+        <Finding
+          n={2}
+          observed="Four roles with different rights over shared records forced access control into the data layer."
+          meaning="Role-based design is a schema decision before it is a UI decision. Enforcing it in the interface alone would have left every record reachable."
+        />
+        <Finding
+          n={3}
+          observed="The AI assistant answers questions about the platform; it does not make or approve anything."
+          meaning="Scoping it that way is deliberate. An assistant with authority over a licensing workflow would need a review and audit story this project does not have."
+        />
+      </Section>
+
+      <Limits
+        items={[
+          'A graduation project, delivered by a team. It has not been operated at production scale, and nothing here reports uptime, load or incident behaviour.',
+          'The licensing workflow models the official process as it was understood during the project. It is not an authorised integration with the authority.',
+          'The AI assistant is a supporting feature. Its answers were not evaluated against a benchmark, and it holds no decision authority in the workflow.',
+          'The live deployment was reachable when this page was last checked. External deployments can lapse, so treat the demo link as best-effort.',
+        ]}
+      />
+
+      <Section title="Tech stack">
+        <TechStack items={['Django', 'Python', 'MySQL', 'JavaScript', 'Gemini API', 'Resend', 'HTML', 'CSS']} />
       </Section>
 
       <Section title="Takeaway">
         <p>
-          Building Eventia stretched me as a software engineer in ways earlier projects did not. A few things I am
-          keeping with me:
+          Eventia was the largest system I have worked on, and it stretched me in ways earlier projects did not:
+          designing in permissions and trust boundaries rather than features, building a mandatory compliance
+          step into a product instead of around it, and carrying something from an idea to a deployed system
+          with other people. The last of those was the real lesson. Dividing the work, keeping a shared picture
+          of it and finishing together is a different skill from building alone.
         </p>
-        <ul>
-          <li>
-            Designing a role-based system from the ground up taught me to think in permissions and trust
-            boundaries, not just features.
-          </li>
-          <li>
-            Building in a real compliance workflow showed how much value a product gains when it handles the
-            mandatory, unglamorous steps for the user.
-          </li>
-          <li>
-            Adding a Gemini-powered assistant was my first time weaving a large language model into a production
-            web app.
-          </li>
-          <li>
-            Carrying a large project from an idea to a working, deployed system was a lesson in scope, planning
-            and finishing.
-          </li>
-          <li>
-            Most of all, it grew my soft skills: communicating clearly, dividing the work and collaborating as
-            part of a team toward one shared goal.
-          </li>
-        </ul>
       </Section>
-
-      <Section title="Explore Eventia">
-        <SrcCard intro="See it running and read the full story behind the build:">
-          <BtnRow>
-            <ResourceLink kind="demo" href="https://www.eventia.software">
-              Visit Live Demo
-            </ResourceLink>
-            <ResourceLink kind="report" href="/docs/Eventia_Report.pdf">
-              Read the Full Report (PDF)
-            </ResourceLink>
-          </BtnRow>
-        </SrcCard>
-      </Section>
-    </ArticleLayout>
+    </CaseStudy>
   );
 }

@@ -143,6 +143,14 @@ main:focus {
   outline: none;
 }
 
+/* Anchor targets clear the sticky header. Applies to scrollIntoView as well
+   as to :target, which is what /#experience relies on: without it the heading
+   lands underneath the 58px bar and the section looks like it starts at its
+   second line. */
+[id] {
+  scroll-margin-top: 76px;
+}
+
 /* Mono eyebrow label: the site's structural voice */
 .eyebrow {
   font-family: var(--font-mono);

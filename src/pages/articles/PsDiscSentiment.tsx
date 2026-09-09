@@ -1,5 +1,15 @@
 import { Link } from 'react-router';
-import ArticleLayout, { Section, TechStack } from './ArticleLayout';
+import CaseStudy, {
+  CompareTable,
+  Finding,
+  Limits,
+  Note,
+  Question,
+  Section,
+  Steps,
+  Summary,
+  TechStack,
+} from './CaseStudy';
 import s from './PsDiscSentiment.module.css';
 
 /** PlayStation shape marks: part of the project's own brand, kept scoped. */
@@ -18,79 +28,95 @@ const DASH_ROUTE = '/projects/playstation-disc-sentiment/dashboard';
 
 export default function PsDiscSentiment() {
   return (
-    <ArticleLayout
-      meta={{
-        title: "Sentiment Analysis for People About PlayStation's Disc Decision",
-        seoTitle: "Sentiment Analysis for People About PlayStation's Disc Decision",
-        lede: 'The mood clearly leans negative, but exactly how negative, and how does it stack up against the positive and neutral voices? Let the data answer instead of the gut.',
-        hero: { src: '/img/hero-ps.webp', alt: 'PlayStation end of discs sentiment analysis', w: 720, h: 240 },
-      }}
+    <CaseStudy
+      slug="playstation-disc-sentiment"
+      headline="How Negative Was the Reaction, Exactly?"
+      hero={{ src: '/img/hero-ps.webp', alt: 'PlayStation end of discs sentiment analysis', w: 720, h: 240 }}
     >
-      <Section title="Introduction">
+      <Section title="Executive summary">
+        <Summary
+          problem="A product announcement provoked an obvious backlash, and every account of it was an anecdote. Nobody had a number."
+          approach="Collected public reactions from the days after the announcement, de-duplicated them to one row per post, and scored every one with multilingual transformer-based sentiment classification so non-English reactions counted equally."
+          result="56,677 unique reactions scored: 63% negative, 27% neutral, 10% positive, with an average sentiment of -0.44 on a scale from -1 to +1."
+          limitation="This is a sample of one platform's public replies in one short window. It measures the loud part of a conversation, not PlayStation's customers."
+        />
+      </Section>
+
+      <Section title="Business question">
+        <Question>
+          The mood clearly leans negative, but exactly how negative, and how does it compare against the positive
+          and neutral voices?
+        </Question>
         <p>
-          On 1 July 2026, PlayStation announced that new games would stop shipping on physical discs from January
-          2028. The post spread fast and pulled in over a million views within days, so there was no shortage of
-          reactions to measure. For a community that has bought boxed games for nearly thirty years, this was
-          never going to be a quiet update, and within hours the replies, quotes and mentions were pouring in. I
-          wanted to move past the anecdotes and measure the reaction properly: did the majority really react
-          negatively, and by how much compared to the positive and neutral reactions?
+          On 1 July 2026 PlayStation announced that new games would stop shipping on physical discs from January
+          2028. The post passed a million views within days. For a community that has bought boxed games for
+          nearly thirty years the reaction was never going to be quiet, but "the reaction was bad" is not a
+          finding. The question is how bad, relative to what.
         </p>
         <img
           className={s.introShot}
           src="/img/ps-tweet.webp"
-          alt="PlayStation announcement post with over one million views"
+          alt="The PlayStation announcement post, showing over one million views"
           width="840"
           height="621"
           loading="lazy"
+          decoding="async"
         />
       </Section>
 
-      <Section title="Problem Statement">
+      <Section title="Data and quality">
         <p>
-          Public reaction to a moment like this is huge, messy and short lived. Instead of taking a quick glance
-          and deciding the reaction is bad, let us run a sentiment analysis that tells us, using data and not gut
-          feeling, how negative it really is and by exactly how much.
+          Reactions were collected from X in the first days after the announcement, covering direct replies,
+          quote posts and wider mentions, along with their engagement figures. The raw pull is noisy, so each
+          reaction was de-duplicated by post id, empty and deleted bodies were dropped, and what remained was one
+          clean row per post carrying its text, language, timestamp and engagement. That left 56,677 unique
+          reactions.
+        </p>
+        <p>
+          Roughly a fifth of them are not in English. That single fact decided the method: an English-only
+          classifier would have silently dropped or mis-scored a fifth of the conversation, and the resulting
+          percentage would have looked just as precise.
         </p>
       </Section>
 
-      <Section title="Solution">
-        <h3>Data Collection</h3>
-        <p>
-          We collect the public reaction tweets from the first days of the announcement on X (Twitter), along with
-          their details such as likes and retweets. Using TwitterAPI.io instead of the official API kept the cost
-          low while still pulling direct replies, quote tweets and wider mentions of the post, which combined into
-          a large sample of the conversation.
-        </p>
-        <h3>Data Cleaning</h3>
-        <p>
-          The raw pull is noisy, so we de-duplicate every reaction by its tweet id, drop deleted or empty bodies,
-          and keep a single clean row per tweet carrying its text, language, timestamp and engagement. That left a
-          tidy dataset of 56,677 unique reactions ready to score.
-        </p>
-        <h3>Sentiment Analysis</h3>
-        <p>
-          With the data clean, we score every reaction in Python by running a pre-trained NLP model. Because
-          roughly a fifth of the reactions are not in English, the optimal choice here is a multilingual,
-          tweet-tuned model: CardiffNLP's XLM-RoBERTa. It reads English, Spanish, Portuguese, French, Arabic and
-          more on equal footing, and labels each reaction positive, neutral or negative with a confidence score.
-        </p>
-        <h3>Feature Engineering and Dashboard</h3>
-        <p>
-          From the model output we engineer the fields the report needs: a sentiment label, a signed sentiment
-          score from minus one to plus one, per class probabilities, and helper columns for language and day.
-          Those features feed a Power BI style dashboard that turns the numbers into something anyone can slice
-          and explore, which you can try live below.
-        </p>
-      </Section>
-
-      <Section title="Tech Stack">
-        <TechStack
-          items={['Python', 'Sentiment Analysis - XLM-RoBERTa', 'Pandas', 'Transformers', 'NLP', 'Hugging Face', 'Power BI']}
+      <Section title="Approach">
+        <Steps
+          items={[
+            'Collected public replies, quote posts and mentions from the days following the announcement.',
+            'De-duplicated by post id and removed empty or deleted bodies.',
+            'Scored every reaction with multilingual transformer-based sentiment classification, tuned for short social text.',
+            'Derived a label, a signed score from -1 to +1 and per-class probabilities for each reaction.',
+            'Added language and day fields so the result could be sliced by both.',
+            'Built an interactive dashboard so the distribution can be filtered rather than only quoted.',
+          ]}
         />
+      </Section>
+
+      <Section title="Results">
+        <CompareTable
+          caption="Sentiment across 56,677 scored reactions"
+          head={['Sentiment', 'Share of reactions']}
+          rows={[
+            ['Negative', '63%'],
+            ['Neutral', '27%'],
+            ['Positive', '10%'],
+          ]}
+          highlight={0}
+        />
+        <p>
+          The mean signed sentiment is <strong>-0.44</strong> on a scale from -1 to +1. Negative reactions
+          outnumber positive ones by more than six to one. The most-liked reaction in the sample, at around 22,000
+          likes, called the change "the final nail in the coffin of the company I once loved", which is a fair
+          summary of where the distribution sits.
+        </p>
+        <Note>
+          These percentages describe the reactions that were collected. They are not an estimate of what
+          PlayStation owners think, and the section below explains why the difference matters.
+        </Note>
       </Section>
 
       <h2 className={s.tryit}>
-        Try It Your Own! <Marks size="sm" />
+        Try It Yourself <Marks size="sm" />
       </h2>
 
       <div className={s.cta}>
@@ -98,7 +124,7 @@ export default function PsDiscSentiment() {
           <Marks />
           <div>
             <p className={s.ctaTitle}>Interactive Sentiment Dashboard</p>
-            <div className={s.mini}>
+            <div className={s.mini} role="img" aria-label="63 percent negative, 27 percent neutral, 10 percent positive">
               <span className={s.miniNeg} style={{ width: '63%' }} />
               <span className={s.miniNeu} style={{ width: '27%' }} />
               <span className={s.miniPos} style={{ width: '10%' }} />
@@ -114,33 +140,64 @@ export default function PsDiscSentiment() {
         </Link>
       </div>
 
-      <Section title="Conclusion">
-        <p>The end of PlayStation discs post landed as a clear, around the world rejection. Of the 56,677 reactions:</p>
-        <ul>
-          <li>63% were negative reactions.</li>
-          <li>27% were neutral reactions.</li>
-          <li>10% were positive.</li>
-        </ul>
+      <Section title="Findings">
+        <Finding
+          n={1}
+          observed="63% of scored reactions are negative against 10% positive, with a mean sentiment of -0.44."
+          meaning="The reaction is not merely mixed-leaning-negative. It is lopsided, and the size of the gap is the part that anecdotes could not have established."
+        />
+        <Finding
+          n={2}
+          observed="Around one reaction in five is not in English."
+          meaning="Language coverage was a methodological requirement, not a nice extra. An English-only pipeline would have produced a confident number from four fifths of the data."
+        />
+        <Finding
+          n={3}
+          observed="The reaction volume is concentrated in the first days after the post."
+          meaning="This captures the immediate response. Sentiment measured weeks later, after the initial wave, would be a different measurement and should not be compared to it directly."
+        />
+      </Section>
+
+      <Section title="What this does not measure">
         <p>
-          An average sentiment of -0.44 on a scale of [-1, +1]. The negative camp outnumbers the positive one by
-          more than 500%, in other words there were over six times as many negative reactions as positive ones.
+          56,677 reactions is a large sample of a conversation and not a sample of a customer base. People who
+          reply to a corporate announcement are self-selected: they are the ones with something to say, and
+          strong feelings travel further than mild ones. A survey of PlayStation owners would be a different
+          instrument measuring a different population, and it would be entitled to a different answer.
         </p>
-        <p>Most hype led by this tweet: "the final nail in the coffin of the company I once loved" at +22K likes.</p>
+      </Section>
+
+      <Limits
+        items={[
+          'Platform selection bias. This is one platform in one language mix, and its user base is not the gaming public.',
+          'Self-selection. Replying to an announcement is a choice, and the people who make it are not a random sample of anyone.',
+          'Automated and duplicate accounts are not fully separable from real ones. De-duplication removed repeated posts, not coordinated ones.',
+          'Sarcasm and irony are systematically hard for sentiment models, and a backlash conversation is unusually full of both. Expect some genuinely negative posts scored neutral.',
+          'Language coverage is broad but not uniform. Model accuracy varies by language, so per-language shares are less reliable than the overall figure.',
+          'A single short collection window. This is the immediate reaction, not a trend.',
+        ]}
+      />
+
+      <Section title="Tech stack">
+        <TechStack
+          items={[
+            'Python',
+            'pandas',
+            'Hugging Face Transformers',
+            'CardiffNLP XLM-RoBERTa',
+            'TwitterAPI.io',
+            'Power BI',
+          ]}
+        />
       </Section>
 
       <Section title="Takeaway">
-        <p>This project was my dive into social sentiment analysis, and it taught me a lot:</p>
-        <ul>
-          <li>Tweets collection.</li>
-          <li>Finding the right pre-trained AI model that is multilingual and tweet-tuned.</li>
-          <li>
-            The insight only lands if people can touch it. Pairing a Python pipeline with an interactive, on brand
-            dashboard turns a plain CSV into something a stakeholder will actually explore.
-          </li>
-        </ul>
-      </Section>
-
-      <Section title="Resources">
+        <p>
+          The pipeline was the smaller half of this project. The larger half was the dashboard, because a
+          percentage in a paragraph is something a reader has to take on trust, while a filterable distribution
+          is something they can interrogate. Pairing the two is what turned a CSV into a result someone would
+          actually explore.
+        </p>
         <div className={s.resCard}>
           <p>Explore the interactive dashboard:</p>
           <Link className={s.launch} to={DASH_ROUTE} target="_blank" rel="noopener">
@@ -148,6 +205,6 @@ export default function PsDiscSentiment() {
           </Link>
         </div>
       </Section>
-    </ArticleLayout>
+    </CaseStudy>
   );
 }

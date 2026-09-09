@@ -25,11 +25,47 @@ const LEGACY: Record<string, string> = {
   '/blog/ps-disc-dashboard.html': '/projects/playstation-disc-sentiment/dashboard',
 };
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+/**
+ * Scroll position on navigation.
+ *
+ * Without a hash this is the usual "start at the top". With one it has to
+ * survive a route that has not rendered yet: /#experience from any other page
+ * mounts a lazily loaded Home chunk, so the target element does not exist on
+ * the frame the URL changes. Polling a bounded number of frames covers the
+ * chunk fetch without ever looping forever on a hash that matches nothing.
+ *
+ * Focus moves with the scroll, so a keyboard user who follows Experience
+ * continues from that section instead of from the top of the document.
+ */
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    const id = decodeURIComponent(hash.slice(1));
+    let frames = 0;
+    let raf = 0;
+
+    const settle = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ block: 'start' });
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+        return;
+      }
+      // ~1s at 60fps. If the id never appears the page simply stays put.
+      if (frames++ < 60) raf = requestAnimationFrame(settle);
+    };
+
+    raf = requestAnimationFrame(settle);
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+
   return null;
 }
 
@@ -56,7 +92,7 @@ export default function App() {
 
   return (
     <>
-      <ScrollToTop />
+      <ScrollManager />
       <Routes>
         {/* Dashboard renders standalone: it is its own full-view artifact. */}
         <Route

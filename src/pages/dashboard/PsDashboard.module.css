@@ -175,6 +175,8 @@ select.chip {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
+  /* 24px is the WCAG 2.2 target minimum; at 12px type the line box alone is 22. */
+  min-height: 24px;
   gap: 5px;
   cursor: pointer;
   font-size: 12px;

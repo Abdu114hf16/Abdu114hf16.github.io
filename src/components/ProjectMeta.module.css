@@ -1,0 +1,89 @@
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--faint);
+  flex: none;
+}
+
+.badge[data-tone='ml'] .dot {
+  background: var(--cat-ml);
+}
+
+.badge[data-tone='ba'] .dot {
+  background: var(--cat-ba);
+}
+
+.badge[data-tone='web'] .dot {
+  background: var(--cat-web);
+}
+
+/* Context is a different kind of fact from discipline, so it gets a different
+   shape rather than a fourth colour: a square-cornered tag against the round
+   badges, and a left rule that thickens for professional work. */
+.context {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--r-s);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.context[data-context='professional'] {
+  border-left-color: var(--accent);
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-7);
+  margin: 0;
+}
+
+.metric dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric dd {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-5);
+  font-weight: 620;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}

@@ -6,9 +6,16 @@
  *
  * The problem this solves: Pages has no route rewriting, so a request for
  * /cv missed every file, Pages answered 404.html with a real 404 status, and an
- * inline script redirected to /?/cv. Humans never noticed. Machines did: all
- * eight deep links in public/sitemap.txt answered 404, and because useSeo runs
- * client-side, every share of any page rendered the homepage title and card.
+ * inline script redirected to /?/cv. Humans never noticed. Machines did: every
+ * deep link answered 404, and because useSeo runs client-side, every share of
+ * any page rendered the homepage title and card.
+ *
+ * The route table is no longer written here. Node strips TypeScript types
+ * natively, so this script imports src/data/site.ts and src/data/projects.ts
+ * directly and derives the routes, the sitemap and the structured data from
+ * the same objects the components render. A project cannot now be published on
+ * a card and missing from the sitemap, or carry one description in a card and
+ * a different one in its share preview.
  *
  * Deliberately NOT server-rendering the React tree. Writing per-route <head>
  * metadata around the same empty #root fixes the status codes and the share
@@ -16,83 +23,52 @@
  * non-JS crawlers, and can be layered on later without redoing this.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { PAGES, SITE, EDUCATION } from '../src/data/site.ts';
+import { published, caseStudyTitle, assertValidProjects } from '../src/data/projects.ts';
 
-const ORIGIN = 'https://alshammari.dev';
-const BASE = 'Abdullah Alshammari';
+const ORIGIN = SITE.origin;
 const dist = new URL('../dist/', import.meta.url);
 const root = new URL('../', import.meta.url);
 
-/** Titles here must match what useSeo sets, or the tab title changes on hydrate. */
-const ROUTES = {
-  '/': {
-    title: `${BASE} · Data Science & AI`,
-    description:
-      'Portfolio of Abdullah Alshammari: machine learning, analytics dashboards, and decision-ready insights.',
-  },
-  '/cv': {
-    title: `CV - ${BASE}`,
-    description: 'CV of Abdullah Alshammari: education, technical skills, certifications, and languages.',
-  },
-  '/projects': {
-    title: `Projects - ${BASE}`,
-    description: 'Hands-on work across machine learning, business analytics and web development.',
-  },
-  '/contact': {
-    title: `Contact - ${BASE}`,
-    description:
-      'Get in touch with Abdullah Alshammari for collaborations, opportunities, or just to connect.',
-  },
-  '/projects/playstation-disc-sentiment': {
-    title: `Sentiment Analysis for People About PlayStation's Disc Decision - ${BASE}`,
-    description:
-      'The mood clearly leans negative, but exactly how negative, and how does it stack up against the positive and neutral voices? Let the data answer instead of the gut.',
-  },
-  '/projects/medical-cost-prediction': {
-    title: `Medical Insurance Cost Prediction - ${BASE}`,
-    description: 'What shapes an annual insurance bill, and why two customers can be priced so differently.',
-  },
-  '/projects/eventia': {
-    title: `Eventia - ${BASE}`,
-    description:
-      'A centralized platform that runs the full event lifecycle, from official licensing to live analytics, for organizers, vendors, attendees and authorities.',
-  },
-  '/projects/commercial-flights-delays': {
-    title: `Commercial Flight Delays Analysis - ${BASE}`,
-    description:
-      "A Power BI investigation into flight delays and passenger satisfaction across New York's airports, with forecasts and recommendations for the National Aviation Administration.",
-  },
-  '/projects/playstation-disc-sentiment/dashboard': {
-    title: `PlayStation Disc Sentiment - Interactive Dashboard - ${BASE}`,
-    description:
-      'Explore 56,677 public reactions to the end of PlayStation discs, filterable by sentiment, day and language.',
-  },
-};
+assertValidProjects();
 
-/* ── drift guards: fail the build rather than ship a silently stale route ──── */
+/* ── route table, derived ──────────────────────────────────────────────────
+   Titles here are the same strings useSeo sets, because both sides import
+   them. That is what stops the tab title from changing the moment React
+   hydrates. */
 
-const sitemapPaths = readFileSync(new URL('public/sitemap.txt', root), 'utf8')
-  .split('\n')
-  .map((l) => l.trim())
-  .filter(Boolean)
-  .map((u) => new URL(u).pathname.replace(/(.)\/$/, '$1'));
+const ROUTES = {};
+for (const page of Object.values(PAGES)) {
+  ROUTES[page.path] = { title: page.title, description: page.description };
+}
+for (const p of published) {
+  ROUTES[`/projects/${p.slug}`] = {
+    title: caseStudyTitle(p),
+    description: p.seoDescription,
+    project: p,
+  };
+}
 
-const missing = sitemapPaths.filter((p) => !(p in ROUTES));
-const extra = Object.keys(ROUTES).filter((p) => !sitemapPaths.includes(p));
-if (missing.length || extra.length) {
+/* ── drift guards: fail the build rather than ship a broken route ─────────── */
+
+// A published project with no article component renders the 404 page. The
+// registry is a flat literal map, so a substring check is enough to catch the
+// slug that was added to the data and forgotten in the router.
+const articleSrc = readFileSync(new URL('src/pages/articles/Article.tsx', root), 'utf8');
+const unrouted = published.filter((p) => !articleSrc.includes(`'${p.slug}'`));
+if (unrouted.length) {
   throw new Error(
-    `prerender routes and sitemap.txt disagree.\n  in sitemap, no metadata: ${missing.join(', ') || 'none'}\n  has metadata, not in sitemap: ${extra.join(', ') || 'none'}`,
+    `published projects with no component in Article.tsx: ${unrouted.map((p) => p.slug).join(', ')}`,
   );
 }
 
-// Every live project must have a page; a new one added to projects.ts without a
-// sitemap entry would otherwise ship unprerendered and keep answering 404.
-const projectsSrc = readFileSync(new URL('src/data/projects.ts', root), 'utf8');
-const liveSlugs = [...projectsSrc.matchAll(/slug:\s*'([^']+)'[\s\S]*?status:\s*'(\w+)'/g)]
-  .filter((m) => m[2] === 'live')
-  .map((m) => m[1]);
-const unlisted = liveSlugs.filter((s) => !sitemapPaths.includes(`/projects/${s}`));
-if (unlisted.length) {
-  throw new Error(`live projects missing from sitemap.txt: ${unlisted.join(', ')}`);
+// index.html is what the dev server shows and what every route is built from,
+// so its defaults have to agree with the data even though prerender rewrites
+// them per route.
+const indexSrc = readFileSync(new URL('index.html', root), 'utf8');
+const htmlTitle = /<title>([^<]*)<\/title>/.exec(indexSrc)?.[1];
+if (htmlTitle !== SITE.title.replace(/&/g, '&amp;')) {
+  throw new Error(`index.html <title> is "${htmlTitle}", expected "${SITE.title}"`);
 }
 
 const assets = readdirSync(new URL('assets/', dist));
@@ -144,6 +120,42 @@ if (strays.size) {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** JSON-LD payload, safe to sit inside a <script> element. */
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+/* Public professional data only. No phone number, no address beyond the city
+   that is already on every page. */
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: `${ORIGIN}/`,
+  jobTitle: SITE.role,
+  description: SITE.description,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
+  homeLocation: { '@type': 'Place', name: SITE.location },
+  knowsAbout: [
+    'Data Science',
+    'Business Intelligence',
+    'Data Engineering',
+    'Artificial Intelligence',
+    'Machine Learning',
+  ],
+  sameAs: [SITE.github, SITE.linkedin],
+};
+
+const projectLd = (p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  headline: p.title,
+  description: p.seoDescription,
+  url: `${ORIGIN}/projects/${p.slug}/`,
+  about: p.domains.map((d) => d.replace(/-/g, ' ')),
+  author: { '@type': 'Person', name: SITE.name, url: `${ORIGIN}/` },
+  isAccessibleForFree: true,
+});
+
 /* ── font preloads ──────────────────────────────────────────────────────────
    The @font-face rules live in the bundled stylesheet, so without this the
    browser cannot even discover a font until that render-blocking CSS has been
@@ -180,8 +192,10 @@ function setMeta(html, attr, key, value) {
   return html.replace(re, `$1${esc(value)}$2`);
 }
 
+const urls = [];
 let written = 0;
-for (const [route, { title, description }] of Object.entries(ROUTES)) {
+
+for (const [route, { title, description, project }] of Object.entries(ROUTES)) {
   // Trailing slash on purpose: Pages serves these as directory indexes and
   // 301s /cv to /cv/, so the slash form is what actually answers 200. Pointing
   // canonical at the non-slash form would aim it at a redirect.
@@ -198,10 +212,20 @@ for (const [route, { title, description }] of Object.entries(ROUTES)) {
   html = setMeta(html, 'name', 'twitter:title', title);
   html = setMeta(html, 'name', 'twitter:description', description);
 
+  const blocks = [route === '/' ? ld(personLd) : '', project ? ld(projectLd(project)) : '']
+    .filter(Boolean)
+    .join('\n    ');
+  if (blocks) html = html.replace('</head>', `  ${blocks}\n  </head>`);
+
   const outDir = route === '/' ? dist : new URL(`.${route}/`, dist);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(new URL('index.html', outDir), html);
+  urls.push(url);
   written++;
 }
 
-console.log(`prerendered ${written} routes with per-page metadata`);
+// Generated, not checked. A hand-maintained sitemap can disagree with the
+// route table; one derived from it cannot.
+writeFileSync(new URL('sitemap.txt', dist), `${urls.join('\n')}\n`);
+
+console.log(`prerendered ${written} routes with per-page metadata, wrote sitemap.txt`);

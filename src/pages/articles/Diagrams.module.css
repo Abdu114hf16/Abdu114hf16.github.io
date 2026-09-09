@@ -1,0 +1,186 @@
+/* Shared vocabulary for the inline case-study diagrams.
+   Font sizes here are SVG user units inside a viewBox, not CSS lengths on the
+   page, so they scale with the drawing rather than with the type scale.
+   scripts/snap-scale.mjs allows them by name for exactly that reason. */
+
+.axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.tick {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.tickLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.link {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+/* ── schema shapes ──────────────────────────────────────────────────────── */
+
+.fact {
+  fill: var(--panel-2);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.dim {
+  fill: var(--bg-raise);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.factLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  fill: var(--accent-text);
+  text-anchor: middle;
+}
+
+.factName,
+.dimName {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 620;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.factNote,
+.dimNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+/* ── horizon / timeline ─────────────────────────────────────────────────── */
+
+.window {
+  fill: var(--panel-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.windowLabel {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 1.2px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.edge {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.breakLine {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.breakDot {
+  fill: var(--accent);
+}
+
+.breakLabel {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--accent-text);
+  text-anchor: middle;
+}
+
+/* ── bars and series ────────────────────────────────────────────────────── */
+
+.bar {
+  fill: var(--cat-ba);
+}
+
+.barMuted {
+  fill: var(--border-strong);
+}
+
+.barLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.barValue {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.series {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seriesA {
+  stroke: var(--cat-ba);
+}
+
+.seriesB {
+  stroke: var(--cat-ml);
+}
+
+.gridLine {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.nodeBox {
+  fill: var(--bg-raise);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.nodeAccent {
+  fill: var(--panel-2);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.nodeName {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 620;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.nodeNote {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+.flowArrow {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.flowHead {
+  fill: var(--border-strong);
+}

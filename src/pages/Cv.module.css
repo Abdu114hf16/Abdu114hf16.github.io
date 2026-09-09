@@ -31,32 +31,53 @@
 }
 
 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
   margin: 0 0 var(--sp-6);
 }
 
-.dl {
+.print {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-5);
+  border: 0;
   border-radius: var(--r-s);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 640;
   font-size: var(--fs-3);
-  text-decoration: none;
+  cursor: pointer;
   transition: filter 0.15s, transform 0.15s;
 }
 
-.dl:hover {
+.print:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
+}
+
+/* Says what is true rather than showing a disabled control: a greyed-out
+   Download button reads as a bug, and a live one would hand out a resume that
+   no longer matches the page beside it. */
+.pdfNote {
+  max-width: var(--measure);
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+
+/* Paper already is the PDF, so the button that makes it is noise on it. */
+@media print {
+  .actions {
+    display: none;
+  }
 }
 
 .quote {
   margin: var(--sp-6) 0 0;
   padding: var(--sp-5) var(--sp-6);
-  max-width: 44rem;
+  max-width: var(--measure);
   border-left: 3px solid var(--border-strong);
   border-radius: 0 var(--r-m) var(--r-m) 0;
   background: var(--panel);
@@ -179,7 +200,7 @@
   transition: border-color 0.15s, transform 0.15s;
 }
 
-.cert:hover {
+a.cert:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
@@ -240,4 +261,41 @@
   .certs {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── profile, experience ────────────────────────────────────────────────── */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.org {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  color: var(--muted);
+  margin-bottom: var(--sp-5);
+}
+
+.bullets {
+  max-width: var(--measure);
+  margin: 0;
+  padding-left: var(--sp-6);
+}
+
+.bullets li {
+  margin-bottom: var(--sp-4);
+}
+
+.bullets li:last-child {
+  margin-bottom: 0;
+}
+
+/* A credential with no verified URL is still a credential; it just is not a
+   link. Same card, same rhythm, minus the affordance it cannot honour. */
+.certs div.cert {
+  cursor: default;
 }

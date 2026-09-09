@@ -17,6 +17,14 @@
 .credit {
   margin: 0;
   font-size: var(--fs-2);
+  color: var(--text);
+}
+
+/* --faint measures 3.36:1 on this surface in dark and 3.1:1 in light, and a
+   copyright line is still text. --muted is the quietest token that clears 4.5. */
+.copy {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-2);
   color: var(--muted);
 }
 
@@ -30,9 +38,14 @@
   font-size: var(--fs-2);
 }
 
+/* 24px minimum target: at --fs-2 the line box is 21px, so the padding buys the
+   remainder and the negative inline margin keeps the row's optical rhythm. */
 .links a {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
+  padding: var(--sp-1) var(--sp-2);
+  margin: 0 calc(-1 * var(--sp-2));
   gap: var(--sp-2);
   color: var(--muted);
   text-decoration: none;

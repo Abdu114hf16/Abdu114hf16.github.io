@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { Moon, Sun } from 'lucide-react';
 import s from './Nav.module.css';
 
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/cv', label: 'CV' },
   { to: '/projects', label: 'Projects' },
+  { to: '/cv', label: 'CV' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -38,13 +38,21 @@ export default function Nav() {
           <span className={s.brandText}>alshammari.dev</span>
         </NavLink>
         <ul className={s.links}>
-          {LINKS.map((l) => (
+          <li>
+            <NavLink to="/" end className={({ isActive }) => (isActive ? `${s.link} ${s.active}` : s.link)}>
+              Home
+            </NavLink>
+          </li>
+          {/* A section anchor, not a route, so it never takes the current-page
+              mark: on Home that would light two links at once. */}
+          <li>
+            <Link to="/#experience" className={s.link}>
+              Experience
+            </Link>
+          </li>
+          {LINKS.slice(1).map((l) => (
             <li key={l.to}>
-              <NavLink
-                to={l.to}
-                end={l.to === '/'}
-                className={({ isActive }) => (isActive ? `${s.link} ${s.active}` : s.link)}
-              >
+              <NavLink to={l.to} className={({ isActive }) => (isActive ? `${s.link} ${s.active}` : s.link)}>
                 {l.label}
               </NavLink>
             </li>
