@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && node scripts/snap-scale.mjs --check && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
+    "test": "node --test \"tests/**/*.test.ts\"",
     "preview": "vite preview",
+    "verify": "node scripts/verify.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "images": "node scripts/optimize-images.mjs",
     "og-card": "node scripts/make-og-card.mjs",
     "dash-data": "node scripts/aggregate-dash-data.mjs"

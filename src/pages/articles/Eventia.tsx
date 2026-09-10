@@ -19,7 +19,7 @@ export default function Eventia() {
         <Summary
           problem="Running an event means moving between spreadsheets, chat apps, a separate government licensing portal and disconnected dashboards, with no single record of where anything stands."
           approach="One role-based platform over one data model, with the official licensing workflow built into the same system that manages the event."
-          result="A working platform covering planning, licensing, vendor and attendee coordination, messaging and analytics, deployed and reachable."
+          result="A working platform covering planning, licensing, vendor and attendee coordination, messaging and analytics."
           limitation="A graduation project delivered by a university team. It demonstrates the workflow end to end; it has not been operated at production scale."
         />
         <Note>
@@ -99,7 +99,7 @@ export default function Eventia() {
           'A graduation project, delivered by a team. It has not been operated at production scale, and nothing here reports uptime, load or incident behaviour.',
           'The licensing workflow models the official process as it was understood during the project. It is not an authorised integration with the authority.',
           'The AI assistant is a supporting feature. Its answers were not evaluated against a benchmark, and it holds no decision authority in the workflow.',
-          'The live deployment was reachable when this page was last checked. External deployments can lapse, so treat the demo link as best-effort.',
+          'There is no live-demo link on this page. The deployment answers, but presents a certificate issued for a different domain, so a browser stops the visitor on a security warning before the platform loads. The link returns when the certificate matches.',
         ]}
       />
 

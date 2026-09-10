@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
+import ProjectCover from './ProjectCover';
 import { ContextChip, DomainBadges } from './ProjectMeta';
 import type { Project } from '../data/projects';
 import s from './ProjectCard.module.css';
@@ -14,6 +15,9 @@ import s from './ProjectCard.module.css';
 export default function ProjectCard({ project: p }: { project: Project }) {
   return (
     <Link className={s.card} to={`/projects/${p.slug}`}>
+      {/* The cover carries this project's verified figures, which appear
+          nowhere else on the card, so its accessible name spells them out. */}
+      <ProjectCover project={p} />
       <span className={s.meta}>
         <ContextChip context={p.context} />
         <DomainBadges domains={p.domains} />

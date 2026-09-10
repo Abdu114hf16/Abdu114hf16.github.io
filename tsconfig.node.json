@@ -19,5 +19,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+  /* The tests live here rather than under src so that app code never gains
+     node's globals: a component that reaches for `process` should fail to
+     typecheck, not at runtime. */
+  "include": ["vite.config.ts", "tests"]
 }

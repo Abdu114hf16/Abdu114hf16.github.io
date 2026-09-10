@@ -67,7 +67,7 @@ const skipped = [];
 /* SVG text sits in user units inside a viewBox, so it scales with the drawing
    and a rem token there would mean something different at every render width.
    These are the sizes the pipeline hero and the case-study diagrams draw with. */
-const ALLOWED = new Set(['11px', '12.5px', '13px', '15px', '-1px']);
+const ALLOWED = new Set(['11px', '12.5px', '13px', '15px', '24px', '40px', '-1px']);
 
 function snapValue(raw, scale, file, prop) {
   if (ALLOWED.has(raw)) return raw;

@@ -414,8 +414,11 @@ export const projects: Project[] = [
     featuredRank: null,
     tags: ['Django', 'Python', 'MySQL', 'Relational Design'],
     metrics: [{ label: 'Scope', value: 'Full event lifecycle' }],
+    // No demo link. www.eventia.software answers, but with a certificate issued
+    // for *.pythonanywhere.com, so every browser stops the visitor on a full
+    // "Your connection is not private" interstitial before the page renders.
+    // Restore the button once the deployment presents a matching certificate.
     resources: [
-      { kind: 'demo', label: 'Visit the live demo', href: 'https://www.eventia.software' },
       { kind: 'repo', label: 'View repository', href: 'https://github.com/Abdu114hf16/Eventia_Software' },
       { kind: 'report', label: 'Read the report (PDF)', href: '/docs/Eventia_Report.pdf' },
     ],

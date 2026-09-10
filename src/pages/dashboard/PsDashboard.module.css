@@ -433,6 +433,9 @@ select.chip {
   display: grid;
   grid-template-columns: 110px 1fr 54px;
   align-items: center;
+  /* The row is the target, and at 12px type its content box stops just short
+     of the 24px WCAG 2.2 minimum. */
+  min-height: 24px;
   gap: 9px;
   font-size: 12px;
   cursor: pointer;
