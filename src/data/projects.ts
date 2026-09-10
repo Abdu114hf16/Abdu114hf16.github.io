@@ -222,7 +222,7 @@ export const projects: Project[] = [
       {
         kind: 'repo',
         label: 'View repository',
-        href: 'https://github.com/Abdu114hf16/MicroEconomic-Analysis-PowerBi',
+        href: 'https://github.com/Abdu114hf16/MacroEconomic-Analysis-PowerBi',
       },
       {
         kind: 'data',
@@ -279,6 +279,11 @@ export const projects: Project[] = [
     ],
     resources: [
       { kind: 'repo', label: 'View repository', href: 'https://github.com/Abdu114hf16/boolean-search-engine' },
+      {
+        kind: 'report',
+        label: 'Project deck',
+        href: 'https://github.com/Abdu114hf16/boolean-search-engine/blob/main/docs/project_deck.pptx',
+      },
     ],
     status: 'published',
     seoDescription:

@@ -94,8 +94,8 @@ export default function KsaDiscovery() {
 
       <Limits
         items={[
-          'Academic coursework. It was built to demonstrate the model and the workflow, and it has not been operated as a live service.',
-          'There is no public demo link on this page because no deployment has been verified. A dead button would be worse than none.',
+          'Academic coursework, completed individually. It was built to demonstrate the model and the workflow, and it has not been operated as a live service.',
+          'There is no public demo link on this page: the original deployment is offline. A dead button would be worse than none.',
           'The security work covers the boundaries the project handles: parameterised queries and escaped output. It is not a full application security review.',
           'Content accuracy is inherited from its sources and was not independently verified as part of the build.',
         ]}
@@ -105,6 +105,13 @@ export default function KsaDiscovery() {
         <TechStack
           items={['PHP', 'MySQL', 'JavaScript', 'Prepared statements', 'Responsive RTL layout', 'CRUD workflows']}
         />
+      </Section>
+
+      <Section title="Project context">
+        <p>
+          University coursework for a web technologies course, completed individually: the design,
+          implementation, testing and documentation are all mine.
+        </p>
       </Section>
 
       <Section title="Where this sits">

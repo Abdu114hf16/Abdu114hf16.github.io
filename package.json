@@ -14,7 +14,8 @@
     "report:assets": "node scripts/asset-report.mjs",
     "images": "node scripts/optimize-images.mjs",
     "og-card": "node scripts/make-og-card.mjs",
-    "dash-data": "node scripts/aggregate-dash-data.mjs"
+    "dash-data": "node scripts/aggregate-dash-data.mjs",
+    "repo-cards": "node scripts/make-repo-cards.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

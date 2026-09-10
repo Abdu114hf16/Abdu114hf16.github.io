@@ -20,12 +20,13 @@ export default function ArabicOcrSpeech() {
           problem="Reading a number aloud in Arabic is not a lookup. The spoken form depends on magnitude, on grammatical agreement, and on how the parts of the number combine."
           approach="Built an Arabic right-to-left interface that accepts a number typed directly or extracted from an uploaded image, parses both Arabic-Indic and Western digit characters, and composes the spoken form from local audio segments."
           result="A working prototype for values from 0 to 1,000,000, with the composition rules handled rather than a fixed set of recordings."
-          limitation="No recognition benchmark exists for the image path, and that path depends on an external service, so it is presented as untested rather than as a feature."
+          limitation="The external service the image path depends on no longer exists, so that half is dead. No recognition benchmark was ever measured for it either."
         />
         <Note>
-          This is a prototype. The image-extraction path sends the uploaded image to an external backend, which
-          means the image leaves the browser. A production version must disclose that behaviour in the interface
-          or disable image upload entirely.
+          The image path is currently broken, not merely untested: the extraction service the page calls was a
+          Replit development URL, and it now answers 404. Typing a number still works. When the service did
+          answer, the image was uploaded to it, so the picture left the browser and the interface never said so.
+          Anyone reviving this should disclose that in the UI or drop the upload path.
         </Note>
       </Section>
 
@@ -94,8 +95,8 @@ export default function ArabicOcrSpeech() {
       <Limits
         items={[
           'No recognition benchmark was found for this project. There is no accuracy figure for the image path because none was measured.',
-          'The image-extraction path depends on an external backend endpoint. If that endpoint is unavailable or changes, the feature stops working with no local fallback.',
-          'Uploaded images leave the browser. Privacy handling, retention and error behaviour at that endpoint have not been tested.',
+          'The image-extraction path depended on a hard-coded Replit development URL, which now returns 404. That half of the prototype does not work for anyone, and there is no local fallback.',
+          'While it worked, uploaded images left the browser for a third-party service, and nothing in the interface disclosed that. Retention and handling at that service were never established.',
           'Supported range is 0 to 1,000,000. Values outside it are out of scope rather than approximated.',
           'This is a prototype in the technical archive. It should not be treated as a reliable OCR or text-to-speech component.',
         ]}

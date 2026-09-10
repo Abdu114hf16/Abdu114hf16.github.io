@@ -1,5 +1,6 @@
 import CaseStudy, {
   DiagramFigure,
+  Figure,
   Finding,
   Limits,
   Note,
@@ -18,7 +19,7 @@ export default function DigitRecognition() {
       <Section title="Executive summary">
         <Summary
           problem="A benchmark score on a clean dataset says very little about what happens when a real person draws a digit with a mouse."
-          approach="Trained a convolutional network on MNIST, then built an interactive drawing interface that puts a hand-drawn digit through the same normalization the training images received."
+          approach="Trained a convolutional network on MNIST, then built a Gradio drawing interface that puts a hand-drawn digit through the same normalization the training images received."
           result="99.04% accuracy on the MNIST test set, with a drawing interface that makes the model's behaviour on unfamiliar input visible rather than hypothetical."
           limitation="MNIST is centred, size-normalised and clean. A high score on it is not a claim about photographs, other numeral systems, or handwriting from a different distribution."
         />
@@ -47,7 +48,7 @@ export default function DigitRecognition() {
           <Flow
             alt="A drawn digit is resized, inverted where needed, normalized to the training range, and then classified."
             stages={[
-              { name: 'Draw', note: 'canvas input' },
+              { name: 'Draw', note: 'Gradio canvas' },
               { name: 'Resize', note: '28 by 28' },
               { name: 'Invert', note: 'match polarity' },
               { name: 'Normalize', note: 'pixel range' },
@@ -55,13 +56,19 @@ export default function DigitRecognition() {
             ]}
           />
         </DiagramFigure>
-        <Pending id="dr-interface" />
+        <Figure
+          src="/img/dr-interface.webp"
+          alt="The Gradio interface with a hand-drawn digit 2 on the canvas and the model's output beside it: 2 at 88 percent, 3 at 11 percent, 7 at 1 percent"
+          w={1400}
+          h={727}
+          caption="A drawn 2, classified correctly at 88%. The 11% on 3 is the more informative number: the model is not certain, and on benchmark input it rarely needs to be."
+        />
         <Steps
           items={[
             'Loaded MNIST and normalized the images to the expected 28 by 28 grayscale representation.',
             'Trained a convolutional network with pooling and a dense classification head.',
             'Evaluated on the held-out test split.',
-            'Built a drawing interface that resizes, inverts where needed and normalizes a custom digit before inference.',
+            'Built a Gradio drawing interface that resizes, inverts where needed and normalizes a custom digit before inference.',
             'Compared predictions on drawn digits against predictions on test-set digits, and treated the difference as the real result.',
           ]}
         />
@@ -109,7 +116,7 @@ export default function DigitRecognition() {
       />
 
       <Section title="Tech stack">
-        <TechStack items={['Python', 'Convolutional neural network', 'MNIST', 'Jupyter Notebook', 'NumPy']} />
+        <TechStack items={['Python', 'TensorFlow', 'Keras', 'Convolutional neural network', 'MNIST', 'Gradio', 'Jupyter Notebook']} />
       </Section>
     </CaseStudy>
   );

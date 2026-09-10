@@ -1,9 +1,9 @@
 import CaseStudy, {
   DiagramFigure,
+  Figure,
   Finding,
   Limits,
   Note,
-  Pending,
   Question,
   Section,
   Steps,
@@ -19,7 +19,7 @@ export default function IncomeInflation() {
         <Summary
           problem="Reported income keeps rising while people describe being worse off. A report that shows only nominal earnings cannot say which of those is the real story."
           approach="Ingested workforce, earnings and inflation data from local files, cloud storage and the Federal Reserve Economic Data service, conformed them into a star schema on a shared date dimension, and built measures for nominal income, inflation conditions, workforce share and sector comparison."
-          result="Nominal income rose while purchasing power weakened through the higher-inflation stretches of the data, where inflation peaked at 13.55%."
+          result="Nominal income rose while purchasing power weakened through the higher-inflation stretches of the data, where inflation peaked at 13.55% against an average of 3.76%."
           limitation="The model is descriptive. It shows that these series moved together; it does not establish that one caused the other."
         />
       </Section>
@@ -47,10 +47,10 @@ export default function IncomeInflation() {
           service, expressed as an annual percentage and not seasonally adjusted.
         </p>
         <p>
-          Industry earnings and job growth are not continuous at all. They are snapshots at four points: 1990,
-          2000, 2010 and 2020. So any statement here that places a sector next to an inflation rate is anchored
-          to one of those four years. There is no annual industry series behind it, and the dashboard is built
-          so that four points cannot be mistaken for a line drawn through sixty-five.
+          Industry <em>earnings</em> are not continuous at all. They are snapshots at four points: 1990, 2000,
+          2010 and 2020. So any statement here that places a sector's pay next to an inflation rate is anchored
+          to one of those four years. Jobs by industry is a separate, annual series, which is why the workforce
+          findings below can describe a trend and the earnings findings cannot.
         </p>
         <p>
           Three kinds of source had to end up in the same model: workforce and earnings data held locally,
@@ -113,7 +113,13 @@ export default function IncomeInflation() {
       </Section>
 
       <Section title="Findings">
-        <Pending id="ii-overview" />
+        <Figure
+          src="/img/ii-overview.webp"
+          alt="Dashboard page plotting average industry income as bars against the annual inflation rate as a line, from 1960 to 2024"
+          w={1400}
+          h={810}
+          caption="The shape of the data, in one picture. The inflation line is annual and unbroken across 1960 to 2024; the income bars stand at only four years. Peak inflation is the 1980 spike at 13.5, against an average of 3.76."
+        />
         <Finding
           n={1}
           observed="Nominal income rose across the analyzed period, while inflation in the same data peaked at 13.55%."
@@ -121,14 +127,20 @@ export default function IncomeInflation() {
         />
         <Finding
           n={2}
-          observed="Across the snapshot years where inflation exceeded 4%, Utilities and Management showed the highest average compensation."
+          observed="Across the snapshot years where inflation exceeded 4%, Utilities led average compensation at about $43K, with Management of companies and Mining next at about $40K."
           meaning="Sector rankings are not stable across conditions. This is a comparison between snapshot years, not a trend, and it says which sectors looked strongest in those particular years rather than which held up over time."
         />
-        <Pending id="ii-sectors" />
+        <Figure
+          src="/img/ii-sectors.webp"
+          alt="Jobs by the top five industries plotted annually, with a donut chart of their relative shares"
+          w={1400}
+          h={810}
+          caption="Jobs by industry, which unlike earnings is an annual series. Government and Health Care are the two largest lines throughout, and the donut gives their share of the top five."
+        />
         <Finding
           n={3}
-          observed="Government and Healthcare together accounted for more than 35% of the tracked workforce."
-          meaning="Any overall average is weighted heavily by those two sectors. Quoting a workforce-wide figure without saying that is a composition effect presented as a trend."
+          observed="Government is 35.86% of the top five industries and Health Care 23.4%, and those top five are themselves over 60% of the tracked workforce. The two together are roughly 35% of it."
+          meaning="Any workforce-wide average is weighted heavily by those two sectors. Quoting one without saying so presents a composition effect as a trend."
         />
       </Section>
 

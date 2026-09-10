@@ -55,22 +55,6 @@ export const PENDING_ASSETS: PendingAsset[] = [
   },
 
   /* ── income and inflation ─────────────────────────────────────────────── */
-  {
-    id: 'ii-overview',
-    project: 'income-inflation-purchasing-power',
-    kind: 'image',
-    what: 'Overview dashboard page: nominal income against inflation across the period.',
-    spec: 'PNG or WebP, at least 1400px wide. Public data, so nothing needs blanking.',
-    blocks: 'The central claim, that nominal income rose while purchasing power did not, has no picture.',
-  },
-  {
-    id: 'ii-sectors',
-    project: 'income-inflation-purchasing-power',
-    kind: 'image',
-    what: 'Sector drill-down page, filtered to periods where inflation exceeded 4%.',
-    spec: 'Should show the Utilities and Management result and the Government plus Healthcare workforce share.',
-    blocks: 'Two of the three findings are unillustrated.',
-  },
 
   /* ── donor outreach ───────────────────────────────────────────────────── */
   {
@@ -91,14 +75,6 @@ export const PENDING_ASSETS: PendingAsset[] = [
     spec: 'A terminal capture or the relevant report page. Must show the hardware or runtime context alongside the numbers.',
     blocks: 'The under-100-microseconds claim rests on a report the reader cannot see.',
   },
-  {
-    id: 'bs-report',
-    project: 'boolean-search-engine',
-    kind: 'fact',
-    what: 'Permission to publish the project report or presentation, plus the file itself.',
-    spec: 'If it is coursework with a shared mark, confirm the other authors are content before it goes public.',
-    blocks: 'The case study has a repository link and no report link.',
-  },
 
   /* ── sms ──────────────────────────────────────────────────────────────── */
   {
@@ -111,14 +87,6 @@ export const PENDING_ASSETS: PendingAsset[] = [
   },
 
   /* ── digit recognition ────────────────────────────────────────────────── */
-  {
-    id: 'dr-interface',
-    project: 'handwritten-digit-recognition',
-    kind: 'image',
-    what: 'The drawing interface mid-use: a hand-drawn digit and the prediction beside it.',
-    spec: 'Include one confident prediction and, if you have one, a failure. The failure is the more interesting image.',
-    blocks: 'The whole argument of the write-up is about what happens on drawn input, which is currently invisible.',
-  },
   {
     id: 'dr-confusion',
     project: 'handwritten-digit-recognition',
@@ -134,7 +102,7 @@ export const PENDING_ASSETS: PendingAsset[] = [
     project: 'interactive-saudi-arabia-discovery',
     kind: 'image',
     what: 'Two screens: a region page and the admin content-management view.',
-    spec: 'Arabic right-to-left layout, ideally in dark mode since the write-up mentions it. Blank any real credentials in the admin view.',
+    spec: 'Report.pdf in the repository already has these, on pages 10 to 13: home page in standard and night mode, the regions gallery, a region detail page, admin login, the admin dashboard, and the add and update content forms. Crop from there and I will wire them in, or re-capture if you would rather have them fresh. Blank any real credentials in the admin view.',
     blocks: 'An Arabic-first interface is described entirely in English prose.',
   },
 
@@ -156,6 +124,14 @@ export const PENDING_ASSETS: PendingAsset[] = [
     what: 'Direct credential URLs for Google Advanced Data Analytics and McKinsey Forward.',
     spec: 'You sent two on 2026-09-10 and both resolve, but you then asked to hold them back until the direct links are settled. They are kept in a comment at the top of the CREDENTIALS list in src/data/site.ts, so saying the word puts them live.',
     blocks: 'Those two credentials render as cards with no external-link icon, which is deliberate: an icon is a promise that a link works.',
+  },
+  {
+    id: 'ksa-report-secrets',
+    project: 'interactive-saudi-arabia-discovery',
+    kind: 'fact',
+    what: 'Decide what to do about the credentials and student ID published in Report.pdf.',
+    spec: 'Section 2.2 of that report lists a live admin username and password, and the cover page carries a student ID number. The repository is public, so both are public. The deployment those credentials belong to is offline, which limits the damage, but deleting the file now would not help on its own: it stays in the git history. The real options are a redacted replacement plus a history rewrite, or making the repository private. Tell me which and I will do it.',
+    blocks: 'Nothing on the website. This is about the repository a recruiter may well open from it.',
   },
   {
     id: 'eventia-host',
