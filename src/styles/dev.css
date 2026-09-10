@@ -1,0 +1,49 @@
+/* Development only.
+   main.tsx imports this behind `if (import.meta.env.DEV)`, so Vite splits it
+   into a chunk that a production build never references and never emits. That
+   is the whole reason these are global class names rather than a CSS module:
+   a module would have to be imported statically by the component, and the
+   rules would ship whether or not anything could match them.
+
+   The one thing in here is the reserved slot for a figure that does not exist
+   yet, drawn loudly and exactly where the image will go. */
+
+.dev-pending {
+  margin: var(--sp-5) 0 var(--sp-6);
+  padding: var(--sp-5) var(--sp-6);
+  border: 2px dashed var(--accent);
+  border-radius: var(--r-m);
+  background: var(--panel-2);
+}
+
+.dev-pending-head {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.dev-pending-id {
+  margin-left: var(--sp-3);
+  padding: var(--sp-0) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-s);
+  color: var(--muted);
+}
+
+.dev-pending-what {
+  margin: 0 0 var(--sp-3);
+  max-width: var(--measure);
+  font-weight: 620;
+}
+
+.dev-pending-spec {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--fs-3);
+  color: var(--muted);
+  line-height: 1.6;
+}

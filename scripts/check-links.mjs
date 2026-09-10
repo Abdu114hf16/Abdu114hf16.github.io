@@ -74,9 +74,28 @@ const results = await Promise.all(
   [...external.keys()].map(async (url) => [url, await status(url)]),
 );
 
+/**
+ * Known-broken targets the owner has decided to keep live anyway. Each one
+ * still prints, so it cannot be forgotten; it just does not fail the run.
+ * Delete an entry the moment its reason stops being true.
+ */
+const PENDING = new Map([
+  [
+    'https://www.eventia.software/',
+    'this checker sees a certificate issued for *.pythonanywhere.com; the owner reports the www host loading publicly and is moving it anyway (owner decision, 2026-09-10). Canonical URL, with the trailing slash: do not substitute the apex, which does not resolve.',
+  ],
+]);
+
+const waived = [];
 for (const [url, code] of results) {
-  if (code !== 200) bad.push(`  ${code}  ${url}  (${external.get(url).join(', ')})`);
+  if (code === 200) continue;
+  if (PENDING.has(url)) {
+    waived.push(`  ${code}  ${url}\n        known: ${PENDING.get(url)}`);
+    continue;
+  }
+  bad.push(`  ${code}  ${url}  (${external.get(url).join(', ')})`);
 }
+if (waived.length) console.warn(`\n${waived.length} known-broken, not failing the run:\n${waived.join('\n')}`);
 
 console.log(`checked ${internal.size} internal and ${external.size} external targets`);
 if (bad.length) {

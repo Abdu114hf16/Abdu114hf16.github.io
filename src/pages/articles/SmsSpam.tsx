@@ -3,6 +3,7 @@ import CaseStudy, {
   DiagramFigure,
   Finding,
   Limits,
+  Pending,
   Question,
   Section,
   Steps,
@@ -74,6 +75,7 @@ export default function SmsSpam() {
           points. Read the recall column and they are not remotely the same system. That gap is the whole
           finding.
         </p>
+        <Pending id="sms-confusion" />
         <DiagramFigure caption="Recall, the share of actual spam each model caught. Accuracy hid a model that misses more than half of it.">
           <BarSet
             alt="Recall by model: probabilistic classifier 94.1 percent, bagging 90.3 percent, random forest 84.9 percent, boosting 47.6 percent."

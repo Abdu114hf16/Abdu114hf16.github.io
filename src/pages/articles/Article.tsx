@@ -16,7 +16,6 @@ const ARTICLES: Record<string, LazyExoticComponent<ComponentType>> = {
   'playstation-disc-sentiment': lazy(() => import('./PsDiscSentiment')),
   'boolean-search-engine': lazy(() => import('./BooleanSearch')),
   'commercial-flights-delays': lazy(() => import('./FlightDelays')),
-  'melbourne-housing-segmentation': lazy(() => import('./MelbourneSegmentation')),
   'sms-spam-model-comparison': lazy(() => import('./SmsSpam')),
   'handwritten-digit-recognition': lazy(() => import('./DigitRecognition')),
   'eventia': lazy(() => import('./Eventia')),

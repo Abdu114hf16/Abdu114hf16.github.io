@@ -3,6 +3,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -54,6 +55,7 @@ export default function DigitRecognition() {
             ]}
           />
         </DiagramFigure>
+        <Pending id="dr-interface" />
         <Steps
           items={[
             'Loaded MNIST and normalized the images to the expected 28 by 28 grayscale representation.',
@@ -71,6 +73,7 @@ export default function DigitRecognition() {
           model did not train on, and it is also the least surprising thing in the project: MNIST is a solved
           benchmark, and a score in that range is expected rather than notable.
         </p>
+        <Pending id="dr-confusion" />
         <Note>
           What the interface adds is a way to see the gap between a benchmark and an input. A digit drawn off
           centre, too thin or too large is not a harder digit; it is a digit from a distribution the model has

@@ -4,6 +4,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -94,6 +95,7 @@ export default function RealEstateLiquidity() {
           quietly corrected, so a reader of the dashboard can see which figures were reconciled and which were
           simply chosen.
         </p>
+        <Pending id="re-dq-log" />
       </Section>
 
       <Section title="Analytical approach">
@@ -117,6 +119,7 @@ export default function RealEstateLiquidity() {
           reused everywhere: change the loan term and every dependent figure follows, instead of a dozen
           formulas needing to be edited in step.
         </p>
+        <Pending id="re-overview" />
         <DiagramFigure
           caption="The analytical model. One fact table at one row per year, with the things a scenario varies pushed out into dimensions."
         >
@@ -154,6 +157,7 @@ export default function RealEstateLiquidity() {
           surplus at break-even from a rounding error to something that could absorb a vacancy or a repair. Both
           scenarios reach break-even in the same year, so the term is not buying time; it is buying headroom.
         </p>
+        <Pending id="re-scenarios" />
         <DiagramFigure
           caption="Why the preferred scenario still cannot be called a success: the year it breaks even is five years past the last year the model covers."
         >

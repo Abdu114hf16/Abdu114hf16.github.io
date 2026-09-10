@@ -14,20 +14,20 @@ export default function FlightDelays() {
   return (
     <CaseStudy
       slug="commercial-flights-delays"
-      headline="Why Are These Flights Always Late?"
+      headline="Why Are New York Flights Always Late?"
       hero={{ src: '/img/hero-cfd.webp', alt: 'Commercial flight delays dashboard', w: 1000, h: 554 }}
     >
       <Section title="Executive summary">
         <Summary
-          problem="Departures were running consistently late and passenger scores were falling with them, but nobody could say which delays were a pattern and which were noise."
+          problem="New York departures were running consistently late through 2021 and passenger scores were falling with them, but nobody could say which delays were a pattern and which were noise."
           approach="Modelled a full year of departures into a star schema, then answered each operational question with the method it needed: influence analysis, regression, clustering, and time-series forecasting with anomaly detection."
           result="Delay is the dominant driver of satisfaction, summer delays must stay under 7.5 minutes to clear a passing score, and departures after 14:00 carry the highest delay risk."
           limitation="One year, one region, one dataset. The relationships are associations in that data, and the forecast is a continuation of its pattern rather than a prediction of events."
         />
         <Note>
-          This is an independent project built from a scenario brief, which casts an aviation authority as the
-          client. The authority is part of the exercise, not a real engagement, and no organisation commissioned
-          this work.
+          An independent project worked from a scenario brief. The brief supplies a hypothetical aviation
+          authority as the stakeholder the analysis is addressed to. That authority is part of the exercise: no
+          organisation commissioned this work, and nothing here was delivered to a client.
         </Note>
       </Section>
 
@@ -46,8 +46,8 @@ export default function FlightDelays() {
 
       <Section title="Data and model">
         <p>
-          The source is a full year of commercial departures for 2021, joined to reference data describing the
-          airports and the airlines. Those tables were modelled into a star schema before any analysis ran, with
+          The source is a full year of commercial departures from New York airports in 2021, joined to reference
+          data describing the airports and the airlines. Those tables were modelled into a star schema before any analysis ran, with
           derived columns added where the raw encoding was unreadable, such as turning a numeric flight status
           into plain on-time and delayed labels.
         </p>
@@ -171,8 +171,9 @@ export default function FlightDelays() {
 
       <Section title="What the evidence supports">
         <p>
-          It supports a punctuality target for the summer season, a location-based office placement, and a
-          preference for earlier departures when a schedule allows a choice. It does not support a claim that
+          Within the terms of the brief, it supports a punctuality target for the summer season, a
+          location-based office placement, and a preference for earlier departures when a schedule allows a
+          choice. It does not support a claim that
           reducing delays will cause satisfaction to rise by a specific amount, and it does not support treating
           the one-month forecast as a plan for any particular day.
         </p>
@@ -180,7 +181,7 @@ export default function FlightDelays() {
 
       <Limits
         items={[
-          'One year of departures from one region. Nothing here transfers to another period or another network without being refit.',
+          'One year, 2021, from one region, the New York airports. Nothing here transfers to another period or another network without being refit, and 2021 was not an ordinary year for air travel.',
           'The influence and regression results are associations. The analysis identifies what moves together, not what causes what.',
           'Weather, air-traffic constraints, aircraft rotation and schedule changes are not in the dataset, and they are among the largest real drivers of delay.',
           'The forecast projects the existing weekly pattern forward. It does not anticipate events, disruptions or schedule changes, and its confidence interval is wide.',

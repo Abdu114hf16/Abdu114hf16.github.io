@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { PAGES, SITE, EDUCATION } from '../src/data/site.ts';
 import { published, caseStudyTitle, assertValidProjects } from '../src/data/projects.ts';
+import { PENDING_ASSETS } from '../src/data/pendingAssets.ts';
 
 const ORIGIN = SITE.origin;
 const dist = new URL('../dist/', import.meta.url);
@@ -59,6 +60,26 @@ const unrouted = published.filter((p) => !articleSrc.includes(`'${p.slug}'`));
 if (unrouted.length) {
   throw new Error(
     `published projects with no component in Article.tsx: ${unrouted.map((p) => p.slug).join(', ')}`,
+  );
+}
+
+// Every pending image must have a slot reserved in a case study, and every
+// reserved slot must name a real pending asset. Without this, deleting an entry
+// once its image arrives would leave a slot pointing at nothing, and adding one
+// would print a request in a report that no page is waiting for.
+const articleSrcs = readdirSync(new URL('src/pages/articles/', root))
+  .filter((f) => f.endsWith('.tsx'))
+  .map((f) => readFileSync(new URL(`src/pages/articles/${f}`, root), 'utf8'))
+  .join('\n');
+
+const slotted = new Set([...articleSrcs.matchAll(/<Pending id="([^"]+)"/g)].map((m) => m[1]));
+const wantSlot = PENDING_ASSETS.filter((a) => a.kind === 'image').map((a) => a.id);
+
+const noSlot = wantSlot.filter((id) => !slotted.has(id));
+const noAsset = [...slotted].filter((id) => !PENDING_ASSETS.some((a) => a.id === id));
+if (noSlot.length || noAsset.length) {
+  throw new Error(
+    `pending assets and reserved slots disagree.\n  image assets with no <Pending> slot: ${noSlot.join(', ') || 'none'}\n  slots naming no asset: ${noAsset.join(', ') || 'none'}`,
   );
 }
 

@@ -19,13 +19,12 @@ export default function Eventia() {
         <Summary
           problem="Running an event means moving between spreadsheets, chat apps, a separate government licensing portal and disconnected dashboards, with no single record of where anything stands."
           approach="One role-based platform over one data model, with the official licensing workflow built into the same system that manages the event."
-          result="A working platform covering planning, licensing, vendor and attendee coordination, messaging and analytics."
+          result="A working platform covering planning, licensing, vendor and attendee coordination, messaging and analytics, deployed and running."
           limitation="A graduation project delivered by a university team. It demonstrates the workflow end to end; it has not been operated at production scale."
         />
         <Note>
-          Eventia is a graduation project delivered by a university team. This write-up describes the system as
-          built. The individual split of responsibilities is not itemised here, because it has not been
-          documented in a form worth publishing as fact.
+          Eventia is a graduation project delivered by a four-person university team. This write-up describes
+          the system as built; my own contribution is set out at the end.
         </Note>
       </Section>
 
@@ -99,12 +98,21 @@ export default function Eventia() {
           'A graduation project, delivered by a team. It has not been operated at production scale, and nothing here reports uptime, load or incident behaviour.',
           'The licensing workflow models the official process as it was understood during the project. It is not an authorised integration with the authority.',
           'The AI assistant is a supporting feature. Its answers were not evaluated against a benchmark, and it holds no decision authority in the workflow.',
-          'There is no live-demo link on this page. The deployment answers, but presents a certificate issued for a different domain, so a browser stops the visitor on a security warning before the platform loads. The link returns when the certificate matches.',
+          'The demo runs on a student deployment that is moving to a new host. If your browser warns about its certificate before the platform loads, that move has not landed yet.',
         ]}
       />
 
       <Section title="Tech stack">
         <TechStack items={['Django', 'Python', 'MySQL', 'JavaScript', 'Gemini API', 'Resend', 'HTML', 'CSS']} />
+      </Section>
+
+      <Section title="My contribution">
+        <p>
+          Within the four-person graduation-project team, my contribution focused on backend and
+          relational-database development and on supporting the integration of the Gemini-powered AI assistant.
+          I collaborated with the team to connect these components to the platform's multi-role event-management
+          workflows.
+        </p>
       </Section>
 
       <Section title="Takeaway">

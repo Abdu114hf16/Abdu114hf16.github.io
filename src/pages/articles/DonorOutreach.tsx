@@ -4,6 +4,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -55,6 +56,7 @@ export default function DonorOutreach() {
           logarithmic transformation was applied before scaling. Categorical fields were one-hot encoded and
           numerical fields scaled to a common range, so no feature carried weight purely because of its units.
         </p>
+        <Pending id="do-skew" />
       </Section>
 
       <Section title="Approach">

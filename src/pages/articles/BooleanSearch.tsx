@@ -3,6 +3,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -78,6 +79,7 @@ export default function BooleanSearch() {
           each other. The 25 seconds is paid once, offline. The microseconds are paid per query, and they are
           what a user experiences.
         </p>
+        <Pending id="bs-timings" />
         <Note>
           The timings above are measurements from this project's own runs, on the hardware and runtime recorded
           in the report. They describe what was observed here, not a guarantee about any other machine, corpus

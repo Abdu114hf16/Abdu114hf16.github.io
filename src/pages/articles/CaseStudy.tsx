@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, FileText, LayoutDashboard, Database } from 'lu
 import { GithubIcon } from '../../components/BrandIcons';
 import { ContextChip, DomainBadges, MetricStrip } from '../../components/ProjectMeta';
 import { bySlug, caseStudyTitle, type Resource } from '../../data/projects';
+import { pendingFor } from '../../data/pendingAssets';
 import { pageTitle } from '../../data/site';
 import { useSeo } from '../../hooks/useSeo';
 import NotFound from '../NotFound';
@@ -292,6 +293,36 @@ export function DiagramFigure({
       {alt && <p className="sr-only">{alt}</p>}
       <figcaption>{caption}</figcaption>
     </figure>
+  );
+}
+
+/**
+ * A reserved slot for a figure that does not exist yet.
+ *
+ * Renders in development only. `import.meta.env.DEV` is replaced with `false`
+ * at build time and the whole body is dropped, so the production page has no
+ * placeholder box, no empty frame and no "coming soon": it simply reads as a
+ * write-up without that figure, which is what it is.
+ *
+ * In development it is the opposite: a loud, specific request, sitting exactly
+ * where the image will go, describing the shot and what has to be blanked out
+ * of it. `npm run report:assets` prints the same list from the same data.
+ */
+export function Pending({ id }: { id: string }) {
+  if (!import.meta.env.DEV) return null;
+  const a = pendingFor(id);
+  if (!a) return null;
+  // Global class names, styled by src/styles/dev.css, which main.tsx loads only
+  // in development. A CSS module here would ship its rules to production even
+  // though nothing there can ever match them.
+  return (
+    <aside className="dev-pending">
+      <p className="dev-pending-head">
+        asset pending <span className="dev-pending-id">{a.id}</span>
+      </p>
+      <p className="dev-pending-what">{a.what}</p>
+      {a.spec && <p className="dev-pending-spec">{a.spec}</p>}
+    </aside>
   );
 }
 

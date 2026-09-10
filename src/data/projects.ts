@@ -203,7 +203,7 @@ export const projects: Project[] = [
     slug: 'income-inflation-purchasing-power',
     title: 'Income, Inflation & Purchasing Power',
     summary:
-      'Integrated workforce, earnings, and inflation data into a dimensional BI model to distinguish nominal income growth from changes in purchasing power.',
+      'Integrated United States workforce, earnings, and inflation data into a dimensional BI model to distinguish nominal income growth from changes in purchasing power.',
     businessQuestion:
       'How do inflation and labor-market composition change the interpretation of income growth across time and sectors?',
     outcome:
@@ -215,8 +215,8 @@ export const projects: Project[] = [
     tags: ['Power BI', 'Star Schema', 'Power Query', 'DAX', 'FRED'],
     metrics: [
       { label: 'Peak inflation in data', value: '13.55%' },
-      { label: 'Data sources', value: 'Local, cloud, FRED' },
-      { label: 'Dashboard', value: 'Multi-page' },
+      { label: 'Inflation coverage', value: '1960 to 2024' },
+      { label: 'Industry snapshots', value: '1990, 2000, 2010, 2020' },
     ],
     resources: [
       {
@@ -224,10 +224,15 @@ export const projects: Project[] = [
         label: 'View repository',
         href: 'https://github.com/Abdu114hf16/MicroEconomic-Analysis-PowerBi',
       },
+      {
+        kind: 'data',
+        label: 'FRED series FPCPITOTLZGUSA',
+        href: 'https://fred.stlouisfed.org/series/FPCPITOTLZGUSA',
+      },
     ],
     status: 'published',
     seoDescription:
-      'A multi-source star-schema BI model separating nominal income growth from purchasing power across sectors, with inflation peaking at 13.55% in the data.',
+      'A United States BI model separating nominal income growth from purchasing power, with annual inflation from 1960 to 2024 peaking at 13.55% in the data.',
   },
   {
     slug: 'playstation-disc-sentiment',
@@ -283,17 +288,18 @@ export const projects: Project[] = [
     slug: 'commercial-flights-delays',
     title: 'Commercial Flight Delay Analysis',
     summary:
-      'Explored delay patterns, seasonal disruption, and passenger-experience signals through a Power BI decision-support dashboard combining descriptive, predictive, and anomaly-oriented analysis.',
+      'Explored delay patterns, seasonal disruption, and passenger-experience signals across a full year of New York departures, through a Power BI dashboard combining descriptive, predictive, and anomaly-oriented analysis.',
     businessQuestion:
       'Which delays are predictable enough to plan around, and where does a dashboard stop being able to tell an operations team what to do?',
     outcome:
-      'Separated recurring seasonal disruption from one-off anomalies across a multi-airport dataset, and set out where the forecasts stop being reliable.',
+      'Separated recurring seasonal disruption from one-off anomalies across the 2021 New York departures, and set out where the forecasts stop being reliable.',
     domains: ['business-intelligence', 'data-science'],
     context: 'independent',
     tier: 'supporting',
     featuredRank: null,
     tags: ['Power BI', 'DAX', 'Time-Series', 'Anomaly Detection', 'Key Influencers'],
     metrics: [
+      { label: 'Coverage', value: '2021, New York departures' },
       { label: 'Analysis modes', value: 'Descriptive, predictive, anomaly' },
       { label: 'Output', value: 'Decision-support dashboard' },
     ],
@@ -307,36 +313,7 @@ export const projects: Project[] = [
     ],
     status: 'published',
     seoDescription:
-      'A Power BI decision-support dashboard on commercial flight delays: seasonal disruption, delay drivers, passenger experience, and where the forecasts stop.',
-  },
-  {
-    slug: 'melbourne-housing-segmentation',
-    title: 'Melbourne Housing Market Segmentation',
-    summary:
-      'Segmented roughly 34,000 mixed-type property records into three interpretable market groups using clustering designed for numerical and categorical features.',
-    businessQuestion:
-      'Does the Melbourne housing market split into groups an analyst can actually name and act on, rather than groups an algorithm merely reports?',
-    outcome:
-      'A three-cluster solution produced interpretable Premium, Family and Affordable segments, each defended by its own feature profile.',
-    domains: ['data-science', 'ai-ml'],
-    context: 'academic',
-    tier: 'supporting',
-    featuredRank: null,
-    tags: ['Python', 'Mixed-Type Clustering', 'CRISP-DM', 'Gower Distance'],
-    metrics: [
-      { label: 'Property records', value: 'About 34,000' },
-      { label: 'Segments retained', value: '3' },
-    ],
-    resources: [
-      {
-        kind: 'repo',
-        label: 'View repository',
-        href: 'https://github.com/Abdu114hf16/malbroune_housing_segmentation',
-      },
-    ],
-    status: 'published',
-    seoDescription:
-      'Mixed-type clustering over roughly 34,000 Melbourne property records, producing three interpretable market segments from numerical and categorical features.',
+      'A Power BI dashboard on 2021 New York flight delays: seasonal disruption, delay drivers, passenger experience, and where the forecasts stop being reliable.',
   },
   {
     slug: 'sms-spam-model-comparison',
@@ -414,11 +391,13 @@ export const projects: Project[] = [
     featuredRank: null,
     tags: ['Django', 'Python', 'MySQL', 'Relational Design'],
     metrics: [{ label: 'Scope', value: 'Full event lifecycle' }],
-    // No demo link. www.eventia.software answers, but with a certificate issued
-    // for *.pythonanywhere.com, so every browser stops the visitor on a full
-    // "Your connection is not private" interstitial before the page renders.
-    // Restore the button once the deployment presents a matching certificate.
+    // The demo currently answers with a certificate issued for
+    // *.pythonanywhere.com, so a browser stops the visitor on a security
+    // warning first. Kept on the page by the owner's decision while the app
+    // moves to a new host; scripts/check-links.mjs carries the matching
+    // exception, and both should be removed together once it has moved.
     resources: [
+      { kind: 'demo', label: 'Visit the live demo', href: 'https://www.eventia.software/' },
       { kind: 'repo', label: 'View repository', href: 'https://github.com/Abdu114hf16/Eventia_Software' },
       { kind: 'report', label: 'Read the report (PDF)', href: '/docs/Eventia_Report.pdf' },
     ],

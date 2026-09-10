@@ -2,6 +2,7 @@ import CaseStudy, {
   DiagramFigure,
   Finding,
   Limits,
+  Pending,
   Question,
   Section,
   Steps,
@@ -57,6 +58,7 @@ export default function KsaDiscovery() {
           different from translating a left-to-right layout afterwards, and it is the part of this project that
           transferred most usefully to later work.
         </p>
+        <Pending id="ksa-ui" />
       </Section>
 
       <Section title="Approach">

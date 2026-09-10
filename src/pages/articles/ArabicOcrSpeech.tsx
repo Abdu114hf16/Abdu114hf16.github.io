@@ -3,6 +3,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -46,6 +47,7 @@ export default function ArabicOcrSpeech() {
           ones, and the parser accepts both, but the extraction itself happens in an external service the
           prototype calls out to. Whatever that service returns is what gets spoken.
         </p>
+        <Pending id="ocr-ui" />
         <DiagramFigure caption="Two input paths converge on one parser. Only the upper path is fully contained in the prototype; the lower one depends on a service outside it.">
           <Flow
             alt="A number is either typed directly or extracted from an uploaded image by an external service, then parsed, then composed into audio segments and played."

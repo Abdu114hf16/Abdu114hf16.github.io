@@ -3,6 +3,7 @@ import CaseStudy, {
   Finding,
   Limits,
   Note,
+  Pending,
   Question,
   Section,
   Steps,
@@ -37,11 +38,25 @@ export default function IncomeInflation() {
 
       <Section title="Data and integration">
         <p>
+          The subject is the United States, and the two halves of the data are not the same shape. That
+          difference is the single most important thing to hold on to while reading anything below.
+        </p>
+        <p>
+          Inflation is continuous and annual, running from 1960 to 2024. It comes from one series,
+          FPCPITOTLZGUSA, published by the World Bank and retrieved through the Federal Reserve Economic Data
+          service, expressed as an annual percentage and not seasonally adjusted.
+        </p>
+        <p>
+          Industry earnings and job growth are not continuous at all. They are snapshots at four points: 1990,
+          2000, 2010 and 2020. So any statement here that places a sector next to an inflation rate is anchored
+          to one of those four years. There is no annual industry series behind it, and the dashboard is built
+          so that four points cannot be mistaken for a line drawn through sixty-five.
+        </p>
+        <p>
           Three kinds of source had to end up in the same model: workforce and earnings data held locally,
-          additional files in cloud storage, and inflation indicators pulled from the Federal Reserve Economic
-          Data service. They did not agree about anything structural. Dates were formatted differently,
-          categories were named differently, and measures arrived with different data types and different
-          period grains.
+          additional files in cloud storage, and the inflation series above. They did not agree about anything
+          structural. Dates were formatted differently, categories were named differently, and measures arrived
+          with different data types and different period grains.
         </p>
         <p>
           Conforming them was most of the work. Dates were standardised onto a single date dimension so any
@@ -98,6 +113,7 @@ export default function IncomeInflation() {
       </Section>
 
       <Section title="Findings">
+        <Pending id="ii-overview" />
         <Finding
           n={1}
           observed="Nominal income rose across the analyzed period, while inflation in the same data peaked at 13.55%."
@@ -105,9 +121,10 @@ export default function IncomeInflation() {
         />
         <Finding
           n={2}
-          observed="Utilities and Management showed the highest average compensation once the analysis was restricted to periods where inflation exceeded 4%."
-          meaning="Sector rankings are not stable across conditions. A league table built over the whole period hides which sectors held up when prices were moving fastest."
+          observed="Across the snapshot years where inflation exceeded 4%, Utilities and Management showed the highest average compensation."
+          meaning="Sector rankings are not stable across conditions. This is a comparison between snapshot years, not a trend, and it says which sectors looked strongest in those particular years rather than which held up over time."
         />
+        <Pending id="ii-sectors" />
         <Finding
           n={3}
           observed="Government and Healthcare together accounted for more than 35% of the tracked workforce."
@@ -123,9 +140,9 @@ export default function IncomeInflation() {
           particular policy produced a particular outcome.
         </p>
         <Note>
-          Figures reported here come from the model in the linked repository. The coverage window, geography and
-          exact source series are documented there and should be read alongside any figure quoted from this
-          page.
+          Every figure on this page describes the United States, over 1960 to 2024 for inflation and over the
+          1990, 2000, 2010 and 2020 snapshots for industry. Quoting one without the other is how a reader ends
+          up believing something the data does not say.
         </Note>
       </Section>
 
@@ -134,8 +151,9 @@ export default function IncomeInflation() {
           'This is a descriptive dashboard. Nothing in it identifies a causal effect, and the co-movement of two series is not evidence that one drove the other.',
           'Nominal and inflation-adjusted values are different things and are kept distinct throughout. Any comparison across periods should state which of the two it is using.',
           'Sector averages are sensitive to workforce composition, which changes over the period. A shift in who is employed can move an average with no individual receiving a raise.',
-          'Coverage is bounded by the source series. Conclusions apply to the countries, sectors and periods those series cover and to nothing outside them.',
-          'The economic series are public and revised over time. A figure quoted here reflects the vintage of the data at the time the model was built.',
+          'The two halves of the data have different coverage. Inflation is annual across 1960 to 2024; industry earnings and job growth exist only at 1990, 2000, 2010 and 2020. A sector comparison is a statement about one of those four years, never about a continuous trend.',
+          'United States only. Nothing here transfers to another economy, and the inflation series is a national aggregate that says nothing about how prices moved for any particular household.',
+          'The inflation series is public and revised over time. A figure quoted here reflects the vintage of the data at the time the model was built, and FRED will serve a newer one.',
         ]}
       />
 
