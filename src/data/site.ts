@@ -153,15 +153,10 @@ export const CREDENTIALS: Credential[] = [
     org: 'Google',
     href: 'https://coursera.org/share/e2e4fdf9382b0e83b6b830387cc7b381',
   },
-  // Held back at the owner's instruction until the direct credential links are
-  // settled. Both of these resolve today and can go live by uncommenting:
-  //   Google Advanced Data Analytics
-  //     https://www.coursera.org/account/accomplishments/specialization/BGJRIGY2T1N8
-  //   McKinsey Forward
-  //     https://www.credly.com/badges/d3a954a3-0119-4b2e-8a4d-133e01e5f125/linked_in_profile
   {
     title: 'Google Advanced Data Analytics Professional Certificate',
     org: 'Google',
+    href: 'https://www.coursera.org/account/accomplishments/specialization/BGJRIGY2T1N8',
   },
   {
     title: 'Business Intelligence Analytics Nanodegree',
@@ -181,6 +176,7 @@ export const CREDENTIALS: Credential[] = [
   {
     title: 'McKinsey Forward Program',
     org: 'McKinsey & Company',
+    href: 'https://www.credly.com/badges/d3a954a3-0119-4b2e-8a4d-133e01e5f125/linked_in_profile',
   },
 ];
 

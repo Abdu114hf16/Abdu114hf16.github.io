@@ -15,12 +15,11 @@ export interface Dim {
 
 /** Fact table at the centre, up to four dimensions around it. */
 export function StarSchema({ fact, grain, dims }: { fact: string; grain: string; dims: Dim[] }) {
-  const slots = [
-    { x: 40, y: 18 },
-    { x: 430, y: 18 },
-    { x: 40, y: 196 },
-    { x: 430, y: 196 },
-  ];
+  // Three satellites balance around the fact; four take the corners.
+  const slots =
+    dims.length === 3
+      ? [{ x: 40, y: 18 }, { x: 430, y: 18 }, { x: 235, y: 196 }]
+      : [{ x: 40, y: 18 }, { x: 430, y: 18 }, { x: 40, y: 196 }, { x: 430, y: 196 }];
   const titleId = `schema-${fact.replace(/\s+/g, '-').toLowerCase()}`;
   return (
     <svg viewBox="0 0 640 280" role="img" aria-labelledby={titleId}>

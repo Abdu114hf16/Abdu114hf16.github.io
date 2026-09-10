@@ -33,25 +33,17 @@ export const PENDING_ASSETS: PendingAsset[] = [
     id: 're-overview',
     project: 'real-estate-liquidity-scenario-analysis',
     kind: 'image',
-    what: 'Sanitized overview dashboard page: liquidity, portfolio growth and rent coverage.',
-    spec: 'PNG or WebP, at least 1400px wide, 16:9 preferred. Blank or replace every real SAR figure except the aggregates already published on this page (20-year outlook, 12 scenarios, 68.1% coverage, SAR 1,374,180, SAR 6,771, SAR 3,973,445). Remove client names, property addresses, account identifiers and any slicer showing them.',
+    what: 'The Portfolio Overview page of Real_Estate_Liquidity_Risk_Dashboard.pbix, sanitized.',
+    spec: 'Open the .pbix, export or screenshot the "Portfolio Overview" page at 1400px or wider. Blank every SAR figure except the six already published here: SAR 1,374,180, SAR 6,771, SAR 3,973,445, 68.1%, 12 scenarios, 20 years. The report layout itself carries no client name, but the source workbook is titled with one, so check nothing in frame shows it.',
     blocks: 'The case study describes the dashboards it produced but cannot show one.',
   },
   {
     id: 're-scenarios',
     project: 'real-estate-liquidity-scenario-analysis',
     kind: 'image',
-    what: 'Sanitized financing-scenario page showing the 12 loan-term scenarios side by side.',
-    spec: 'Same sanitisation rules. The comparison between the 10-year and 9-year terms is the point, so keep those two rows legible.',
+    what: 'The Scenario Analysis page of the same .pbix, sanitized.',
+    spec: 'Same sanitisation. This is the page driven by Scenario_LoanTerm, so the 12 terms with their break-even year and properties-at-break-even are what matters; keep the 10-year and 9-year rows legible since they carry the finding.',
     blocks: 'The strongest finding in the study is currently a table rather than the artifact it came from.',
-  },
-  {
-    id: 're-dq-log',
-    project: 'real-estate-liquidity-scenario-analysis',
-    kind: 'image',
-    what: 'Data-quality log excerpt showing the three reconciliation differences.',
-    spec: 'A cropped screenshot or a rebuilt table is fine. The three already-published values are SAR 12,683, SAR 72 and the 35-unit period-basis difference. Remove every other row.',
-    blocks: 'The reconciliation is the most defensible part of the work and is described in prose only.',
   },
 
   /* ── income and inflation ─────────────────────────────────────────────── */
@@ -108,6 +100,14 @@ export const PENDING_ASSETS: PendingAsset[] = [
 
   /* ── arabic ocr ───────────────────────────────────────────────────────── */
   {
+    id: 'ksa-report-secrets',
+    project: 'interactive-saudi-arabia-discovery',
+    kind: 'fact',
+    what: 'Decide how to redact the credentials and student ID in the public Report.pdf.',
+    spec: 'Section 2.2 of that report lists a live admin username and password, and the cover page carries a student ID number. Making the repository private has been ruled out, which leaves replacing the file with a redacted copy. Removing it from the current tree is one commit; getting it out of the git history as well needs a force-push that rewrites published commits, so that half needs a separate yes. Redacting means rasterising the two affected pages, since a white box over live text is not redaction.',
+    blocks: 'Nothing on the website. This is about the repository a recruiter may well open from it.',
+  },
+  {
     id: 'ocr-ui',
     project: 'arabic-numeral-ocr-speech',
     kind: 'image',
@@ -117,30 +117,7 @@ export const PENDING_ASSETS: PendingAsset[] = [
   },
 
   /* ── facts, no slot ───────────────────────────────────────────────────── */
-  {
-    id: 'credential-links',
-    project: 'site',
-    kind: 'fact',
-    what: 'Direct credential URLs for Google Advanced Data Analytics and McKinsey Forward.',
-    spec: 'You sent two on 2026-09-10 and both resolve, but you then asked to hold them back until the direct links are settled. They are kept in a comment at the top of the CREDENTIALS list in src/data/site.ts, so saying the word puts them live.',
-    blocks: 'Those two credentials render as cards with no external-link icon, which is deliberate: an icon is a promise that a link works.',
-  },
-  {
-    id: 'ksa-report-secrets',
-    project: 'interactive-saudi-arabia-discovery',
-    kind: 'fact',
-    what: 'Decide what to do about the credentials and student ID published in Report.pdf.',
-    spec: 'Section 2.2 of that report lists a live admin username and password, and the cover page carries a student ID number. The repository is public, so both are public. The deployment those credentials belong to is offline, which limits the damage, but deleting the file now would not help on its own: it stays in the git history. The real options are a redacted replacement plus a history rewrite, or making the repository private. Tell me which and I will do it.',
-    blocks: 'Nothing on the website. This is about the repository a recruiter may well open from it.',
-  },
-  {
-    id: 'eventia-host',
-    project: 'eventia',
-    kind: 'fact',
-    what: 'Tell me when Eventia has moved hosts.',
-    spec: 'Two things come out together: the waiver in scripts/check-links.mjs and the certificate sentence in the case study limitations.',
-    blocks: 'Until then a visitor who clicks the demo meets a browser security warning first.',
-  },
+
 ];
 
 export const pendingFor = (id: string): PendingAsset | undefined =>

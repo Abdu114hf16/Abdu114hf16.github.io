@@ -25,7 +25,6 @@ const PANEL = '#111a2c';
 const BORDER = '#223052';
 const TEXT = '#e9eef8';
 const MUTED = '#8b98b4';
-const ACCENT = '#f5b841';
 const CAT = { ml: '#bf8412', ba: '#2aa0c4', web: '#8b6cf0' };
 
 /** repo -> [case-study slug, headline shown on the card, hue] */

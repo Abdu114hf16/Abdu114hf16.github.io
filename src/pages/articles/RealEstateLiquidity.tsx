@@ -95,7 +95,27 @@ export default function RealEstateLiquidity() {
           quietly corrected, so a reader of the dashboard can see which figures were reconciled and which were
           simply chosen.
         </p>
-        <Pending id="re-dq-log" />
+        <CompareTable
+          caption="The reconciliation log, differences only"
+          head={['Check', 'Difference', 'Status', 'Resolution']}
+          rows={[
+            ['Yearly row count', '0', 'Pass', 'Twenty rows, as expected'],
+            ['Annual pocket equals monthly pocket x 12', '0', 'Pass', 'All 20 records reconcile'],
+            ['Equity equals value minus loan balance', '0', 'Pass', 'All 20 records reconcile'],
+            ['Yearly pocket vs Portfolio Growth summary', 'SAR 12,683', 'Fail', 'Use the detailed yearly table as the source of truth'],
+            ['Yearly pocket vs dashboard phase summary', 'SAR 72', 'Warning', 'Rounding or aggregation difference'],
+            ['Total out-of-pocket vs summary', 'SAR 12,683', 'Fail', 'Do not use the existing dashboard total'],
+            ['Monthly NOI period basis', '35 periods', 'Warning', 'Assumptions counts from Year 0, Portfolio Growth from Year 1'],
+          ]}
+          highlight={3}
+        />
+        <p>
+          The expected and observed columns are withheld here: the differences are approved for publication, the
+          underlying totals are the client's. The last row is the one most worth understanding, because it is
+          not a money difference at all. Two sheets counted periods from different starting points, one from
+          Year 0 and one from Year 1, so a straight comparison of monthly NOI was always going to be 35 periods
+          apart. Reading that as a shortfall would have been the easiest mistake in the whole engagement.
+        </p>
       </Section>
 
       <Section title="Analytical approach">
@@ -103,7 +123,7 @@ export default function RealEstateLiquidity() {
           items={[
             'Profiled the workbook to identify tables, calculations, mixed structures and inconsistent period assumptions.',
             'Converted the detailed yearly records into a stable analytical fact table at one row per year.',
-            'Created a year dimension and scenario-oriented tables so a loan term could be changed without editing a formula.',
+            'Split the things a scenario varies into their own tables, one each for loan term, interest rate and down payment, so a term could be changed without editing a formula.',
             'Established explicit measures for salary contribution, portfolio value, equity, loan balance, rental NOI, coverage and break-even.',
             'Reconciled the detailed records against the summary sheets and documented every difference in a data-quality log.',
             'Tested interest-rate, down-payment and loan-term sensitivity across 12 scenarios.',
@@ -121,16 +141,15 @@ export default function RealEstateLiquidity() {
         </p>
         <Pending id="re-overview" />
         <DiagramFigure
-          caption="The analytical model. One fact table at one row per year, with the things a scenario varies pushed out into dimensions."
+          caption="The analytical model. One fact table at 20 rows, one per year, with each thing a scenario varies pushed out into its own table."
         >
           <StarSchema
-            fact="Portfolio Year"
-            grain="one row per year"
+            fact="Fact_PortfolioYearly"
+            grain="20 rows, one per year"
             dims={[
-              { label: 'Year', note: 'year, period index' },
-              { label: 'Scenario', note: 'loan term, rate' },
-              { label: 'Property', note: 'unit, acquisition year' },
-              { label: 'Financing', note: 'down payment, schedule' },
+              { label: 'Scenario_LoanTerm', note: 'term, break-even year' },
+              { label: 'Scenario_InterestRate', note: 'rate, payment, coverage' },
+              { label: 'Scenario_DownPayment', note: 'rate, loan amount' },
             ]}
           />
         </DiagramFigure>
