@@ -9,6 +9,7 @@ import NotFound from '../NotFound';
  * build time, so a project cannot ship a card that resolves to the 404 page.
  */
 const ARTICLES: Record<string, LazyExoticComponent<ComponentType>> = {
+  'olist-data-warehouse': lazy(() => import('./OlistWarehouse')),
   'real-estate-liquidity-scenario-analysis': lazy(() => import('./RealEstateLiquidity')),
   'medical-cost-prediction': lazy(() => import('./MedicalCost')),
   'optimizing-donor-outreach': lazy(() => import('./DonorOutreach')),

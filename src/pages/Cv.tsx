@@ -1,4 +1,4 @@
-import { Award, ExternalLink, Printer } from 'lucide-react';
+import { Award, ExternalLink } from 'lucide-react';
 import Panel from '../components/Panel';
 import Reveal from '../components/Reveal';
 import { useSeo } from '../hooks/useSeo';
@@ -6,7 +6,7 @@ import { CREDENTIALS, EDUCATION, EXPERIENCE, LANGUAGES, PAGES, PROFILE, SITE, SK
 import s from './Cv.module.css';
 
 const SPEC: Array<{ term: string; value: string }> = [
-  { term: 'Target paths', value: SITE.disciplines },
+  { term: 'Focus', value: SITE.disciplines },
   { term: 'Level', value: 'Graduate and entry-level' },
   { term: 'Location', value: `${SITE.location} · Open to relevant opportunities` },
 ];
@@ -35,24 +35,6 @@ export default function Cv() {
             </div>
           ))}
         </dl>
-        {/* No PDF download. The old file no longer matches this page, and a
-            stale resume in a recruiter's inbox outlives any correction here.
-            Printing this page produces a current one; the print stylesheet in
-            base.css is what makes that a real answer rather than a fallback. */}
-        <p className={s.actions}>
-          <button type="button" className={s.print} onClick={() => window.print()}>
-            <Printer size={16} aria-hidden="true" /> Print or save as PDF
-          </button>
-          <span className={s.pdfNote}>
-            The downloadable PDF is being rebuilt to match this page. Until it is, this page is the current
-            version.
-          </span>
-        </p>
-        <blockquote className={s.quote}>
-          "The future of Saudi Arabia is not dependent on oil but on the minds of our people and their ability to
-          unleash their potential."
-          <footer>Prince Mohammed bin Salman</footer>
-        </blockquote>
       </section>
 
       <Reveal>

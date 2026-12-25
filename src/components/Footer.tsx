@@ -10,9 +10,9 @@ export default function Footer() {
       <div className={`wrap ${s.row}`}>
         <div>
           <p className={s.credit}>
-            {SITE.name} <b>·</b> {SITE.role} <b>·</b> {SITE.location}
+            {SITE.name} <b>·</b> Data Engineering <b>·</b> {SITE.location}
           </p>
-          <p className={s.copy}>&copy; {new Date().getFullYear()} {SITE.name}. Designed and built by hand.</p>
+          <p className={s.copy}>&copy; {new Date().getFullYear()} {SITE.name}.</p>
         </div>
         <nav className={s.links} aria-label="Elsewhere">
           <a href={SITE.github} target="_blank" rel="noopener noreferrer">

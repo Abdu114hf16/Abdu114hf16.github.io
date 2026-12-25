@@ -13,9 +13,9 @@
  *   colour contrast against WCAG 2.2 AA, 24px minimum target size,
  *   images that have alt text, carry explicit dimensions, and actually finish
  *   loading after a real scroll, and a title and canonical that match src/data.
- * Plus the CV print path, because the CV page offers "Print or save as PDF" in
- * place of a downloadable file, and a Reveal-wrapped section that starts at
- * opacity 0 would otherwise print blank.
+ * Plus native-browser printing of the web CV: a Reveal-wrapped section that
+ * starts at opacity 0 would otherwise print blank. The website itself exposes
+ * no PDF download or print controls.
  *
  * Screenshot capture is not used for any of this on purpose: Chromium's
  * --virtual-time-budget does not advance CSS transitions, so a scroll-revealed
@@ -158,7 +158,14 @@ const AUDIT = `(async () => {
 
   const srgb = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   const lum = ([r, g, b]) => 0.2126 * srgb(r) + 0.7152 * srgb(g) + 0.0722 * srgb(b);
-  const parse = (s) => (s.match(/[\\d.]+/g) || []).map(Number);
+  const parse = (s) => {
+    const channels = (s.match(/-?[\\d.]+(?:e[-+]?\\d+)?/gi) || []).map(Number);
+    // Chromium preserves CSS color-mix results as color(srgb 0..1), whereas
+    // legacy rgb() uses 0..255. Normalize both before calculating luminance.
+    return s.startsWith('color(srgb ')
+      ? channels.map((value, index) => index < 3 ? value * 255 : value)
+      : channels;
+  };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const bgOf = (el) => {
     for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
@@ -263,7 +270,7 @@ try {
     if (ov > 0) fail(`${route} [320px]`, `${ov}px of horizontal overflow`);
   }
 
-  // The CV offers printing in place of a stale PDF, so paper is a real target.
+  // Native browser printing should remain readable without on-page controls.
   await open('/cv', { wait: 1600 });
   await send('Emulation.setEmulatedMedia', { media: 'print' });
   await new Promise((r) => setTimeout(r, 400));

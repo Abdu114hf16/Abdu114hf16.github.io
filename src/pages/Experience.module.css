@@ -1,0 +1,21 @@
+.page { max-width: 1000px; padding-top: var(--sp-8); }
+.page > h1 { margin-bottom: var(--sp-7); }
+.position { border: 1px solid var(--border); border-radius: var(--r-l); background: var(--panel); padding: var(--sp-7); }
+.company { display: flex; align-items: center; gap: var(--sp-5); }
+.companyMark { display: flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; background: var(--panel-2); border: 1px solid var(--border-strong); border-radius: var(--r-m); font-family: var(--font-display); font-size: var(--fs-5); font-weight: 600; letter-spacing: -0.03em; }
+.company h2 { font-size: var(--fs-6); margin: 0 0 var(--sp-2); }
+.company p { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-2); color: var(--muted); margin: 0; }
+.role { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-3) var(--sp-5); border-block: 1px solid var(--border); margin-top: var(--sp-6); padding: var(--sp-5) 0; }
+.role h3 { font-size: var(--fs-4); line-height: 1.4; margin: 0; }
+.role p { font-size: var(--fs-2); color: var(--muted); margin: 0; }
+.tasks { margin-top: var(--sp-6); display: grid; gap: var(--sp-6); }
+.tasks h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-4); margin: 0 0 var(--sp-3); }
+.tasks ul { padding-left: var(--sp-5); margin: 0; max-width: 48rem; color: var(--muted); font-size: var(--fs-3); }
+.tasks li + li { margin-top: var(--sp-2); }
+@media (max-width: 560px) {
+  .page { padding-top: var(--sp-7); }
+  .position { padding: var(--sp-5); }
+  .company { align-items: flex-start; gap: var(--sp-4); }
+  .companyMark { width: 48px; height: 48px; font-size: var(--fs-4); }
+  .company h2 { font-size: var(--fs-5); line-height: 1.3; }
+}

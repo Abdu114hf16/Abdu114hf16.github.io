@@ -9,19 +9,20 @@
  * chosen to stay safe under a wide fallback face.
  */
 import sharp from 'sharp';
+import { stat } from 'node:fs/promises';
 import { SITE } from '../src/data/site.ts';
 
 const W = 1200;
 const H = 630;
 
 // Tokens lifted from src/styles/tokens.css (dark theme).
-const BG = '#0a101e';
-const PANEL = '#111a2c';
-const BORDER = '#223052';
-const TEXT = '#e9eef8';
-const MUTED = '#8b98b4';
-const ACCENT = '#f5b841';
-const CAT_BA = '#2aa0c4';
+const BG = '#0b1722';
+const PANEL = '#102431';
+const BORDER = '#29414c';
+const TEXT = '#edf4f5';
+const MUTED = '#a0b1bb';
+const ACCENT = '#a3e0ed';
+const CAT_BA = '#60b5cd';
 
 // Portrait frame geometry (right side).
 const PF = { x: 934, y: 66, w: 204, h: 260, pad: 6, r: 10 };
@@ -57,7 +58,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 
   <rect x="72" y="74" width="56" height="4" rx="2" fill="${ACCENT}"/>
 
-  <text x="72" y="128" font-family="monospace" font-size="18" letter-spacing="3.8" fill="${MUTED}">PORTFOLIO · DATA &amp; AI · RIYADH</text>
+  <text x="72" y="128" font-family="monospace" font-size="18" letter-spacing="3.8" fill="${MUTED}">DATA ENGINEERING · RIYADH</text>
 
   <text x="72" y="212" font-family="sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6" fill="${TEXT}">${SITE.name}</text>
 
@@ -67,9 +68,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 
   <rect x="${PF.x}" y="${PF.y}" width="${PF.w}" height="${PF.h}" rx="${PF.r}" fill="${PANEL}" stroke="${BORDER}" stroke-width="1.5"/>
 
-  ${tile(72, 'GPA · KSU', '4.87')}
-  ${tile(336, 'HOLDOUT R²', '0.91')}
-  ${tile(600, 'DOCS INDEXED', '209,527')}
+  ${tile(72, 'SALES RECORDS', '112,650+')}
+  ${tile(336, 'QUERY REDUCTION', '~85%')}
+  ${tile(600, 'CHECKS PASSED', '5')}
 
   <line x1="${nodes[0]}" y1="503" x2="${nodes[nodes.length - 1]}" y2="503" stroke="${BORDER}" stroke-width="2"/>
   ${nodes
@@ -102,4 +103,5 @@ await sharp(Buffer.from(svg))
   .toFile(out);
 
 const meta = await sharp(out).metadata();
-console.log(`wrote ${out}, ${meta.width}x${meta.height}, ${(meta.size / 1024).toFixed(1)} kB`);
+const { size } = await stat(out);
+console.log(`wrote ${out}, ${meta.width}x${meta.height}, ${(size / 1024).toFixed(1)} kB`);

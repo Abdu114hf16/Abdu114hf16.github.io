@@ -112,8 +112,8 @@ export const TIER_LABEL: Record<ProjectTier, string> = {
 };
 
 export const TIER_BLURB: Record<ProjectTier, string> = {
-  featured: 'The strongest evidence for data science, BI, data engineering and AI roles.',
-  supporting: 'Complete write-ups that round out the same four paths.',
+  featured: 'Data foundations first, followed by analytics and applied machine learning.',
+  supporting: 'More analytical and machine-learning work.',
   archive: 'Earlier or less role-aligned work, kept available rather than hidden.',
 };
 
@@ -121,19 +121,42 @@ export const TIER_BLURB: Record<ProjectTier, string> = {
 
 export const projects: Project[] = [
   {
+    slug: 'olist-data-warehouse',
+    title: 'Olist E-Commerce Data Warehouse',
+    shortTitle: 'From CSVs to a sales warehouse',
+    summary: 'Transformed 112,650+ sales records into a PostgreSQL star schema for reusable reporting.',
+    businessQuestion: 'How can raw order data become a consistent, validated foundation for sales analysis?',
+    outcome: 'Reduced query time by approximately 85% through indexing, with five documented quality checks passing.',
+    domains: ['data-engineering', 'business-intelligence'],
+    context: 'independent',
+    tier: 'featured',
+    featuredRank: 1,
+    tags: ['PostgreSQL', 'SQL ETL', 'Star Schema', 'Data Quality', 'Indexing'],
+    metrics: [
+      { label: 'Sales records', value: '112,650+' },
+      { label: 'Query-time reduction', value: '~85%' },
+      { label: 'Quality checks passed', value: '5' },
+    ],
+    resources: [
+      { kind: 'repo', label: 'View SQL and source', href: 'https://github.com/Abdu114hf16/olist-data-warehouse' },
+    ],
+    status: 'published',
+    seoDescription: 'A PostgreSQL warehouse built from Olist CSVs: four dimensions, order-item grain, SQL ETL, five documented quality checks, indexing, and reporting views.',
+  },
+  {
     slug: 'real-estate-liquidity-scenario-analysis',
     title: 'Real Estate Liquidity & Financing Scenario Analysis',
     shortTitle: 'Real Estate Liquidity & Financing',
     summary:
-      'Converted an inconsistently structured financial workbook into a governed analytical model for 20-year liquidity, portfolio-growth, and financing-scenario decisions.',
+      'Turned an inconsistent financial workbook into a governed model for liquidity and financing decisions.',
     businessQuestion:
       'Can rental income progressively replace salary-funded contributions while maintaining enough liquidity to support a multi-property growth strategy?',
     outcome:
-      'Compared 12 loan-term scenarios and identified a 10-year term as the strongest meaningful option, while exposing a break-even horizon beyond the 20-year outlook.',
+      'Compared 12 financing scenarios across a 20-year outlook and exposed a break-even horizon beyond it.',
     domains: ['business-intelligence', 'data-engineering'],
     context: 'professional',
     tier: 'featured',
-    featuredRank: 1,
+    featuredRank: 2,
     tags: ['Power BI', 'Dimensional Modeling', 'DAX', 'Scenario Analysis', 'Data Quality'],
     metrics: [
       { label: 'Modeled outlook', value: '20 years' },
@@ -156,7 +179,7 @@ export const projects: Project[] = [
     domains: ['data-science', 'ai-ml'],
     context: 'independent',
     tier: 'featured',
-    featuredRank: 2,
+    featuredRank: 5,
     tags: ['Python', 'Regression', 'Feature Interaction', 'Feature Attribution', 'scikit-learn'],
     metrics: [
       { label: 'Records', value: '1,338' },
@@ -185,7 +208,7 @@ export const projects: Project[] = [
     domains: ['data-science', 'ai-ml', 'business-intelligence'],
     context: 'guided',
     tier: 'featured',
-    featuredRank: 3,
+    featuredRank: 6,
     tags: ['Python', 'Gradient Boosting', 'F-beta', 'Cross-Validation', 'scikit-learn'],
     metrics: [
       { label: 'Census records', value: '32K' },
@@ -245,7 +268,7 @@ export const projects: Project[] = [
     domains: ['ai-ml', 'business-intelligence'],
     context: 'independent',
     tier: 'featured',
-    featuredRank: 5,
+    featuredRank: 7,
     tags: ['Multilingual NLP', 'Transformers', 'Python', 'Power BI'],
     metrics: [
       { label: 'Reactions scored', value: '56,677' },
@@ -266,11 +289,11 @@ export const projects: Project[] = [
     businessQuestion:
       'How can a large document collection be structured once so repeated Boolean searches stay fast and predictable?',
     outcome:
-      'Indexed 209,527 articles and returned observed test queries in under 100 microseconds after index construction.',
+      'Indexed 209,527 articles; observed test queries ran in under 100 µs after index construction.',
     domains: ['data-systems', 'data-engineering'],
     context: 'academic',
     tier: 'featured',
-    featuredRank: 6,
+    featuredRank: 3,
     tags: ['Python', 'Inverted Index', 'Information Retrieval', 'Set Operations'],
     metrics: [
       { label: 'Articles indexed', value: '209,527' },
@@ -293,7 +316,7 @@ export const projects: Project[] = [
     slug: 'commercial-flights-delays',
     title: 'Commercial Flight Delay Analysis',
     summary:
-      'Explored delay patterns, seasonal disruption, and passenger-experience signals across a full year of New York departures, through a Power BI dashboard combining descriptive, predictive, and anomaly-oriented analysis.',
+      'Analyzed approximately 465,000 flight records in Power BI to identify delay patterns and support operational planning.',
     businessQuestion:
       'Which delays are predictable enough to plan around, and where does a dashboard stop being able to tell an operations team what to do?',
     outcome:
@@ -471,8 +494,8 @@ export const published: Project[] = projects.filter((p) => p.status === 'publish
 export const byTier = (tier: ProjectTier): Project[] =>
   published.filter((p) => p.tier === tier).sort((a, b) => rank(a) - rank(b));
 
-/** The four that lead the Home page, in editorial order. */
-export const homeFeatured: Project[] = byTier('featured').slice(0, 4);
+/** Three engineering-led examples keep the recruiter-facing page scannable. */
+export const homeFeatured: Project[] = byTier('featured').slice(0, 3);
 
 export const bySlug = (slug: string): Project | undefined => published.find((p) => p.slug === slug);
 

@@ -6,22 +6,22 @@
  * land on one surface and miss another. Node strips the types natively, which
  * is why scripts/prerender.mjs can import this file directly.
  *
- * Nothing private belongs in this file. The phone number is deliberately
- * absent: it is application-material only, never public HTML or structured
- * data.
+ * Public content and contact details approved by the owner. Source CV files
+ * remain outside public/; the website renders its own text-only CV page.
  */
 
 export const SITE = {
   origin: 'https://alshammari.dev',
   name: 'Abdullah Alshammari',
   role: 'Computer Science Graduate',
-  /** The four target paths, as one static line. Never rotated, never typed out. */
-  disciplines: 'Data Science · Business Intelligence · Data Engineering · AI',
-  title: 'Abdullah Alshammari | Data Science, BI, Data Engineering & AI',
+  disciplines: 'Data Engineering · Analytics Engineering · AI',
+  title: 'Abdullah Alshammari | Data Engineering, Analytics & AI',
   description:
-    'Computer Science graduate with First-Class Honors building decision-ready solutions across data science, business intelligence, data engineering, and AI.',
+    'Abdullah Alshammari, a First-Class Honors Computer Science graduate focused on data engineering, analytics engineering, and AI-ready data systems.',
   location: 'Riyadh, Saudi Arabia',
   email: 'abdullah.tecch@gmail.com',
+  phone: '0538845755',
+  whatsapp: 'https://wa.me/966538845755',
   github: 'https://github.com/Abdu114hf16',
   linkedin: 'https://linkedin.com/in/alshammaridev',
   university: 'King Saud University',
@@ -33,14 +33,37 @@ export const pageTitle = (page: string) => `${page} | ${SITE.name}`;
 /* ── experience ─────────────────────────────────────────────────────────── */
 
 export const EXPERIENCE = {
-  role: 'Business & Technology Intern (Cooperative Training)',
+  role: 'Analytics Engineering Intern (Cooperative Training)',
   org: 'Ojoor Business Solutions (OBS)',
   place: 'Riyadh, Saudi Arabia',
   period: 'Jun 2026 to Aug 2026',
   bullets: [
-    'Transformed a complex, inconsistently structured real-estate financial model into an end-to-end Power BI solution covering data preparation, quality validation, dimensional modeling, DAX measures, and dashboards for liquidity, portfolio growth, and financing-scenario analysis.',
-    'Collaborated within a team on an AI-enabled product, translating stakeholder requirements into priorities, presenting weekly progress to the training supervisor, and contributing to its data and AI components by designing a 19-table relational database and supporting an automated analysis pipeline.',
-    'Participated in field visits and business-exposure sessions with external companies and consultants, gaining practical insight into project delivery, operational efficiency, customer needs, and the role of data and technology in business decision-making.',
+    'Transformed fragmented financial data into an end-to-end Power BI solution, providing comprehensive visibility into liquidity, portfolio performance, and what-if scenarios by consolidating and standardizing data sources into a star schema, analytical dashboards, and business metrics.',
+    'Designed a 19-table operational database and collaborated with the backend team on its integration, establishing a structured data foundation for an intelligent application.',
+    'Collaborated with a cross-functional team to translate stakeholder requirements into technical delivery priorities, aligning solution development with business needs.',
+  ],
+  tasks: [
+    {
+      title: 'Financial data and reporting',
+      bullets: [
+        'Consolidated and standardized fragmented financial data into a star schema for an end-to-end Power BI solution.',
+        'Built analytical dashboards and business metrics for liquidity, portfolio performance, and what-if analysis across 12 financing scenarios.',
+      ],
+    },
+    {
+      title: 'Operational database design',
+      bullets: [
+        'Designed a 19-table operational database to provide a structured data foundation for an intelligent application.',
+        'Collaborated with the backend team on database integration and the application’s data requirements.',
+      ],
+    },
+    {
+      title: 'Cross-functional delivery',
+      bullets: [
+        'Worked with a cross-functional team to translate stakeholder requirements into technical delivery priorities.',
+        'Aligned solution development with business needs and communicated progress during training reviews.',
+      ],
+    },
   ],
 } as const;
 
@@ -57,18 +80,10 @@ export const EDUCATION = {
 
 /* ── profile copy ───────────────────────────────────────────────────────── */
 
-/** Home. Deliberately general: no tool inventory, no metrics. */
-export const ABOUT: string[] = [
-  'I am a Computer Science graduate from King Saud University with First-Class Honors, interested in building data solutions that connect technical work with practical business needs.',
-  'My background spans data science, business intelligence, data engineering, and artificial intelligence. Through academic, independent, and professional projects, I have transformed complex data into structured analytical solutions, developed and evaluated machine-learning models, designed relational databases, and contributed to automated data and AI workflows.',
-  'I value structured problem-solving, continuous learning, clear communication, and teamwork. I am interested in graduate and entry-level opportunities where data and technology support better business decisions.',
-];
-
-/** CV. The same profile, compressed to two paragraphs. */
-export const PROFILE: string[] = [
-  'I am a Computer Science graduate from King Saud University with First-Class Honors, interested in building data solutions that connect technical work with practical business needs. My background spans data science, business intelligence, data engineering, and artificial intelligence.',
-  'Through academic, independent, and professional projects, I have transformed complex data into structured analytical solutions, developed and evaluated machine-learning models, designed relational databases, and contributed to automated data and AI workflows. I value structured problem-solving, clear communication, and teamwork.',
-];
+/** Exact wording from the owner's December CV, shared by Home and the web CV. */
+export const CV_SUMMARY = 'First-Class Honors Computer Science graduate skilled in transforming organizational data into reliable, scalable, and AI-ready data systems that help businesses maximize the value of their data by powering intelligent applications, enabling data-driven decision-making, and unlocking new business opportunities.';
+export const ABOUT: string[] = [CV_SUMMARY];
+export const PROFILE: string[] = [CV_SUMMARY];
 
 /* ── areas of practice ──────────────────────────────────────────────────── */
 
@@ -102,34 +117,32 @@ export const PRACTICE: Array<{ title: string; body: string; tone: 'ml' | 'ba' | 
 
 /* ── skills ─────────────────────────────────────────────────────────────── */
 
-/**
- * Python appears twice on purpose. The first group describes a capability; the
- * Tools group is the searchable inventory a recruiter's keyword filter reads.
- */
+/** Engineering capabilities first; supporting analytics and ML remain visible. */
 export const SKILLS: Array<{ group: string; items: string }> = [
   {
-    group: 'data science & machine learning',
-    items:
-      'Python, pandas, NumPy, scikit-learn, Supervised Learning, Unsupervised Learning, Feature Engineering, Model Evaluation, Optimization',
+    group: 'data architecture',
+    items: 'Warehousing, Data Lakes, Lakehouse, Medallion, Dimensional & Relational Modeling, OLTP / OLAP',
   },
   {
-    group: 'business intelligence & analytics',
-    items:
-      'Data Cleaning, Data Transformation, Data Modeling, Dashboard Development, KPI Reporting, Data Visualization',
+    group: 'data engineering',
+    items: 'ETL / ELT, Batch & Stream Processing, Incremental Loads, CDC, Idempotency, Orchestration, Data Integration',
   },
   {
-    group: 'data engineering & databases',
-    items:
-      'ETL, Data Integration, Data Pipelines, Relational Modeling, Dimensional Modeling, Data Quality Validation',
+    group: 'data management',
+    items: 'Data Governance, Data Quality, Data Lineage, Schema Design, Query Optimization',
   },
   {
-    group: 'tools',
-    items: 'Python, Power BI, Jupyter Notebook, Microsoft Excel, Git, GitHub, SQL, PostgreSQL, MySQL',
+    group: 'languages & databases',
+    items: 'Python, SQL, PostgreSQL, Bash',
+  },
+  {
+    group: 'platforms & tools',
+    items: 'Airflow, Kafka, Spark, Docker, Delta Lake, Databricks, AWS, Terraform, Git, GitHub, Power BI',
   },
   {
     group: 'professional skills',
     items:
-      'Problem Solving, Communication, Adaptability and Resilience, Relationship Building, Cross-Functional Collaboration, Emotional Intelligence',
+      'Problem Solving, Stakeholder Communication, Cross-Functional Collaboration',
   },
 ];
 
@@ -138,19 +151,24 @@ export const SKILLS: Array<{ group: string; items: string }> = [
 export interface Credential {
   title: string;
   org: string;
+  earned?: string;
   /** Omitted until the credential URL has been verified. No dead buttons. */
   href?: string;
 }
 
 export const CREDENTIALS: Credential[] = [
+  { title: 'Data Engineer in Python', org: 'DataCamp', earned: 'Oct 2026' },
+  { title: 'Associate Data Engineer', org: 'DataCamp', earned: 'Sep 2026' },
   {
     title: 'Machine Learning Specialization',
     org: 'DeepLearning.AI & Stanford Online',
+    earned: 'Jan 2026',
     href: 'https://coursera.org/share/b4f3772ade9c05f85cf140091528ced5',
   },
   {
     title: 'Google Data Analytics Professional Certificate',
     org: 'Google',
+    earned: 'Sep 2025',
     href: 'https://coursera.org/share/e2e4fdf9382b0e83b6b830387cc7b381',
   },
   {
@@ -161,6 +179,7 @@ export const CREDENTIALS: Credential[] = [
   {
     title: 'Business Intelligence Analytics Nanodegree',
     org: 'Udacity',
+    earned: 'Apr 2026',
     href: 'https://www.udacity.com/certificate/e/97af985c-03a5-11f1-b770-a384c7609781',
   },
   {
@@ -175,17 +194,25 @@ export const CREDENTIALS: Credential[] = [
   },
   {
     title: 'McKinsey Forward Program',
-    org: 'McKinsey & Company',
+    org: 'McKinsey.org',
+    earned: 'Jun 2026',
     href: 'https://www.credly.com/badges/d3a954a3-0119-4b2e-8a4d-133e01e5f125/linked_in_profile',
   },
 ];
 
-/** Three representative credentials for the Home preview. */
-export const CREDENTIALS_PREVIEW: Credential[] = [
-  CREDENTIALS[0],
-  CREDENTIALS[2],
-  CREDENTIALS[6],
+const HOME_CREDENTIAL_TITLES = [
+  'Data Engineer in Python',
+  'Associate Data Engineer',
+  'Business Intelligence Analytics Nanodegree',
+  'McKinsey Forward Program',
+  'Machine Learning Specialization',
+  'Google Data Analytics Professional Certificate',
 ];
+
+/** The six credentials included in the owner's December CV. */
+export const CREDENTIALS_PREVIEW: Credential[] = CREDENTIALS
+  .filter((credential) => HOME_CREDENTIAL_TITLES.includes(credential.title))
+  .sort((a, b) => HOME_CREDENTIAL_TITLES.indexOf(a.title) - HOME_CREDENTIAL_TITLES.indexOf(b.title));
 
 export const LANGUAGES: Array<{ language: string; level: string }> = [
   { language: 'Arabic', level: 'Native' },
@@ -205,23 +232,29 @@ export const PAGES = {
     title: SITE.title,
     description: SITE.description,
   },
+  experience: {
+    path: '/experience',
+    title: pageTitle('Experience'),
+    description:
+      'Analytics engineering experience at Ojoor Business Solutions: financial data modeling, Power BI reporting, a 19-table database, and cross-functional delivery.',
+  },
   cv: {
     path: '/cv',
     title: pageTitle('CV'),
     description:
-      'CV of Abdullah Alshammari: cooperative-training experience, a Computer Science degree with First-Class Honors, skills across data and AI, and credentials.',
+      'Abdullah Alshammari: Computer Science graduate with First-Class Honors, SQL and PostgreSQL projects, database design, analytics experience, and credentials.',
   },
   projects: {
     path: '/projects',
     title: pageTitle('Projects'),
     description:
-      'Case studies across data science, business intelligence, data engineering, AI, and data systems, with transparent methods, results, and limitations.',
+      'Explore SQL warehouses, dimensional models, data quality checks, and analytics projects by Abdullah Alshammari, with source code and measured results.',
   },
   contact: {
     path: '/contact',
     title: pageTitle('Contact'),
     description:
-      'Reach Abdullah Alshammari about graduate and entry-level roles across data science, business intelligence, data analytics, data engineering, and applied AI.',
+      'Contact Abdullah Alshammari about graduate and entry-level data engineering roles, SQL and analytics projects, or professional collaboration.',
   },
   dashboard: {
     path: '/projects/playstation-disc-sentiment/dashboard',

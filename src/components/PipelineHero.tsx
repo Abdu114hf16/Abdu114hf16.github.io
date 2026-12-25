@@ -1,114 +1,112 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { ArrowRight, Check, Play, RotateCcw } from 'lucide-react';
+import { SAMPLE_RESULT, SAMPLE_ROWS } from '../data/pipelineDemo';
 import s from './PipelineHero.module.css';
 
-/*
- * Signature element: the elevator pitch, animated.
- * Raw scattered data drifts in → outliers are cleaned away at the
- * transform gate → an ordered model line draws itself → decision.
- * Reduced motion collapses the sequence to its final frame.
- */
+const LAYERS = [
+  { name: 'Raw', label: 'CSV records', detail: 'Keep the source. Inspect the input before changing it.', code: 'raw.order_items', tone: 'raw' },
+  { name: 'Validate', label: 'Quality gate', detail: 'Catch missing products and duplicate order-item keys.', code: 'check keys · reject duplicates', tone: 'quality' },
+  { name: 'Serve', label: 'Trusted model', detail: 'Publish one row per order item, ready for analysis.', code: 'warehouse.fact_sales', tone: 'serve' },
+] as const;
 
-/** Noisy-but-fixed raw points (deterministic; hand-jittered). */
-const RAW: Array<[number, number]> = [
-  [24, 168], [38, 96], [52, 200], [66, 140], [79, 62], [92, 178],
-  [105, 118], [119, 210], [132, 84], [147, 152], [160, 196], [172, 108],
-  [186, 58], [199, 170], [213, 132], [226, 74], [239, 190], [252, 148],
-  [265, 100], [278, 176], [290, 126], [302, 88],
-];
-
-/** Outliers that get cleaned away when the gate engages. */
-const OUTLIERS: Array<[number, number]> = [
-  [58, 34], [148, 236], [246, 30],
-];
-
-/** The ordered model line the pipeline produces. */
-const MODEL = '470,186 552,158 634,142 716,116 798,96 872,58';
-const MODEL_PTS: Array<[number, number]> = [
-  [470, 186], [552, 158], [634, 142], [716, 116], [798, 96],
-];
-
-/*
- * The narrative, declared once. It renders twice: as SVG labels on wide
- * screens, and as a real HTML list on narrow ones. The labels live inside a
- * 920-unit viewBox, so they scale with the graphic: at a 345px render width
- * they land near 4.3px and the sentence becomes a smear. Below 760px the SVG
- * labels are hidden and the list takes over at a fixed, readable size. Five
- * labels cannot share one row legibly on a phone at any font size, so the list
- * wraps instead of shrinking.
- */
-const STAGES: Array<{ no: string; label: string; x: number; delay: number }> = [
-  { no: '01', label: 'source', x: 150, delay: 700 },
-  { no: '02', label: 'validate', x: 413, delay: 1500 },
-  { no: '03', label: 'model', x: 560, delay: 2300 },
-  { no: '04', label: 'communicate', x: 716, delay: 2700 },
-  { no: '05', label: 'decide', x: 866, delay: 3100 },
-];
-
-const dl = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+const CELLS = Array.from({ length: 24 }, (_, i) => i);
 
 export default function PipelineHero() {
+  const [active, setActive] = useState(0);
+  const [state, setState] = useState<'idle' | 'running' | 'done'>('idle');
+  const scene = useRef<HTMLDivElement>(null);
+  const layer = LAYERS[active];
+
+  useEffect(() => {
+    if (state !== 'running') return;
+    const timers = [
+      window.setTimeout(() => setActive(1), 550),
+      window.setTimeout(() => setActive(2), 1150),
+      window.setTimeout(() => setState('done'), 1600),
+    ];
+    return () => timers.forEach(window.clearTimeout);
+  }, [state]);
+
+  function run() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive(2);
+      setState('done');
+    } else {
+      setActive(0);
+      setState('running');
+    }
+  }
+
+  function tilt(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    scene.current?.style.setProperty('--tilt', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 9}deg`);
+  }
+
   return (
     <div className={s.frame}>
-      <svg
-        className={s.svg}
-        viewBox="0 0 920 264"
-        role="img"
-        aria-label="Process: collect data, validate quality, build a model, communicate findings, and support a decision."
-      >
-        {/* raw, noisy points */}
-        {RAW.map(([x, y], i) => (
-          <circle key={i} className={s.raw} cx={x} cy={y} r="4" style={dl(150 + i * 42)} />
+      <div className={s.topline}>
+        <span className={s.label}>Inside the pipeline</span>
+        <span className={s.demo}>Interactive demo</span>
+      </div>
+
+      <div className={s.scene} onPointerMove={tilt} onPointerLeave={() => scene.current?.style.setProperty('--tilt', '0deg')}>
+        <div className={s.orbit} aria-hidden="true" />
+        <div ref={scene} className={s.stack}>
+          {LAYERS.map((item, index) => (
+            <button
+              key={item.name}
+              type="button"
+              className={s.layer}
+              data-tone={item.tone}
+              data-active={active === index}
+              style={{ '--level': index } as CSSProperties}
+              aria-label={`Inspect ${item.name.toLowerCase()} layer`}
+              aria-pressed={active === index}
+              disabled={state === 'running'}
+              onClick={() => setActive(index)}
+            >
+              <span className={s.layerName}>{item.name}</span>
+              <span className={s.cells} aria-hidden="true">
+                {CELLS.map((cell) => <span key={cell} data-cell={cell} />)}
+              </span>
+              <span className={s.layerIndex} aria-hidden="true">0{index + 1}</span>
+            </button>
+          ))}
+        </div>
+        <span className={s.sceneHint}>Click a layer to inspect</span>
+      </div>
+
+      <div className={s.stageNav} role="group" aria-label="Pipeline stages">
+        {LAYERS.map((item, index) => (
+          <button key={item.name} type="button" aria-pressed={active === index} disabled={state === 'running'} onClick={() => setActive(index)}>
+            <span>0{index + 1}</span> {item.name}
+            {index < 2 ? <ArrowRight size={13} aria-hidden="true" /> : <Check size={13} aria-hidden="true" />}
+          </button>
         ))}
-        {OUTLIERS.map(([x, y], i) => (
-          <circle key={i} className={s.outlier} cx={x} cy={y} r="4.6" style={dl(360 + i * 90)} />
-        ))}
+      </div>
 
-        {/* flow into the gate */}
-        <path className={s.flow} d="M310 120 C 348 120, 356 128, 384 130" pathLength={1} style={dl(1350)} />
-        <path className={s.flow} d="M310 152 C 348 152, 356 140, 384 138" pathLength={1} style={dl(1470)} />
+      <div className={s.inspector}>
+        <div className={s.detail} aria-live="polite" aria-atomic="true">
+          <p className={s.detailTitle}>{layer.label}</p>
+          <p className={s.description}>{layer.detail}</p>
+          <code>{layer.code}</code>
+        </div>
+        <button type="button" className={s.run} onClick={run} disabled={state === 'running'}>
+          {state === 'done' ? <RotateCcw size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+          {state === 'running' ? 'Running…' : state === 'done' ? 'Run again' : 'Run sample'}
+        </button>
+      </div>
 
-        {/* transform gate */}
-        <g className={s.gate} style={dl(950)}>
-          <rect className={s.gateBody} x="396" y="58" width="34" height="152" rx="10" />
-          <line className={s.gateSlot} x1="404" y1="96" x2="422" y2="96" />
-          <line className={s.gateSlot} x1="404" y1="134" x2="422" y2="134" />
-          <line className={s.gateSlot} x1="404" y1="172" x2="422" y2="172" />
-        </g>
-
-        {/* ordered model line */}
-        <polyline className={s.model} points={MODEL} pathLength={1} style={dl(2050)} />
-        {MODEL_PTS.map(([x, y], i) => (
-          <circle key={i} className={s.vertex} cx={x} cy={y} r="4.4" style={dl(2200 + i * 190)} />
-        ))}
-
-        {/* decision marker */}
-        <circle className={s.endPulse} cx="872" cy="58" r="7" style={dl(3150)} />
-        <circle className={s.end} cx="872" cy="58" r="6.4" style={dl(3150)} />
-        <g className={s.chip} style={dl(3300)}>
-          <rect x="790" y="14" width="100" height="26" rx="7" />
-          <path className={s.check} d="M801 27 l5 5 l9 -9" />
-          <text x="822" y="31.5">decision</text>
-        </g>
-
-        {/* stage labels: the narrative */}
-        {STAGES.map((st) => (
-          <text key={st.no} className={s.label} x={st.x} y="248" style={dl(st.delay)}>
-            {st.label}
-          </text>
-        ))}
-      </svg>
-
-      {/* Same narrative, at a size that does not depend on the viewBox. */}
-      <ol className={s.steps} role="list">
-        {STAGES.map((st) => (
-          <li key={st.no}>
-            <span className={s.stepNo} aria-hidden="true">
-              {st.no}
-            </span>
-            {st.label}
-          </li>
-        ))}
-      </ol>
+      <p className={s.result} role="status">
+        {state === 'done' ? (
+          <><Check size={14} aria-hidden="true" /> {SAMPLE_ROWS.length} in · {SAMPLE_RESULT.accepted.length} ready · {SAMPLE_RESULT.duplicates} duplicate · {SAMPLE_RESULT.incomplete} incomplete</>
+        ) : state === 'running' ? (
+          <>Processing {SAMPLE_ROWS.length} sample rows…</>
+        ) : (
+          <>Real validation logic. {SAMPLE_ROWS.length} synthetic rows. Try it.</>
+        )}
+      </p>
     </div>
   );
 }

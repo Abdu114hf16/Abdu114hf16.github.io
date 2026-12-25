@@ -6,6 +6,15 @@ interface IconProps {
   'aria-hidden'?: boolean;
 }
 
+export function WhatsappIcon({ size = 16, ...rest }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...rest}>
+      <path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.6-4.6A9 9 0 1 1 21 11.5Z" />
+      <path d="M8.3 7.3c-.4 0-1.3 1.1-1.1 2.1.5 2.6 3 5.1 5.6 5.7 1 .2 2.1-.6 2.2-1.1l.2-.8-2.2-1.1-.8 1a7.2 7.2 0 0 1-3.2-3.2l.9-.8L9 7.3Z" />
+    </svg>
+  );
+}
+
 export function GithubIcon({ size = 16, ...rest }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...rest}>

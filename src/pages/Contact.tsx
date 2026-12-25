@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router';
-import { FileText, Mail, Send } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../components/BrandIcons';
+import { useSearchParams } from 'react-router';
+import { Mail, Send } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from '../components/BrandIcons';
 import Panel from '../components/Panel';
 import Reveal from '../components/Reveal';
 import { useSeo } from '../hooks/useSeo';
@@ -52,19 +52,24 @@ export default function Contact() {
         <p className="eyebrow">
           channel <b>·</b> open
         </p>
-        <h1>Let's Build Better Decisions with Data</h1>
+        <h1>Let’s build something useful.</h1>
         <p className={s.lede}>
-          I am open to graduate and entry-level opportunities across data science, business intelligence, data
-          analytics, data engineering, and applied AI. You are welcome to reach out about relevant roles,
-          projects, or professional collaboration.
+          Hiring for a graduate or entry-level data engineering role? I’d like to hear about your team.
         </p>
       </section>
 
       <div className={s.grid}>
         <Reveal>
           <Panel eyebrow="endpoints" title="Contact Information" className={s.panelReset}>
-            {/* No phone number in the public DOM. */}
             <dl className={s.info}>
+              <dt>
+                <WhatsappIcon size={17} aria-hidden /> WhatsApp
+              </dt>
+              <dd>
+                <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`Start a WhatsApp conversation: ${SITE.phone}`}>
+                  {SITE.phone}
+                </a>
+              </dd>
               <dt>
                 <Mail size={17} aria-hidden="true" /> Email
               </dt>
@@ -86,12 +91,6 @@ export default function Contact() {
                 <a href={SITE.github} target="_blank" rel="noopener noreferrer">
                   github.com/Abdu114hf16
                 </a>
-              </dd>
-              <dt>
-                <FileText size={17} aria-hidden="true" /> CV
-              </dt>
-              <dd>
-                <Link to="/cv">View CV</Link>
               </dd>
             </dl>
           </Panel>

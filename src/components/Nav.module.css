@@ -27,44 +27,23 @@
   display: flex;
   align-items: center;
   gap: var(--sp-5);
-  height: 58px;
+  height: 72px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  gap: var(--sp-3);
+  gap: var(--sp-4);
   font-family: var(--font-mono);
-  font-size: var(--fs-3);
+  font-size: var(--fs-5);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text);
   text-decoration: none;
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--pos);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--pos) 45%, transparent);
-  animation: pulse 2.6s ease-out infinite;
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pos) 45%, transparent);
-  }
-
-  70% {
-    box-shadow: 0 0 0 7px transparent;
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
+.dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--accent-text); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-text) 25%, transparent); }
 
 .links {
   display: flex;
@@ -138,7 +117,7 @@
   }
 
   .brand {
-    font-size: var(--fs-2);
+    font-size: var(--fs-3);
   }
 
   .link {
@@ -153,7 +132,7 @@
    the smallest step, the row wraps: brand and theme keep the top line, the
    links take the one below at full width. Nothing is hidden behind a menu
    button, and the page never scrolls sideways. */
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .bar {
     height: auto;
     min-height: 58px;

@@ -30,50 +30,6 @@
   color: var(--text);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-3) var(--sp-5);
-  margin: 0 0 var(--sp-6);
-}
-
-.print {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-4) var(--sp-5);
-  border: 0;
-  border-radius: var(--r-s);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 640;
-  font-size: var(--fs-3);
-  cursor: pointer;
-  transition: filter 0.15s, transform 0.15s;
-}
-
-.print:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-/* Says what is true rather than showing a disabled control: a greyed-out
-   Download button reads as a bug, and a live one would hand out a resume that
-   no longer matches the page beside it. */
-.pdfNote {
-  max-width: var(--measure);
-  font-size: var(--fs-2);
-  color: var(--muted);
-}
-
-/* Paper already is the PDF, so the button that makes it is noise on it. */
-@media print {
-  .actions {
-    display: none;
-  }
-}
-
 .quote {
   margin: var(--sp-6) 0 0;
   padding: var(--sp-5) var(--sp-6);

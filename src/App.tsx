@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
 const Home = lazy(() => import('./pages/Home'));
+const Experience = lazy(() => import('./pages/Experience'));
 const Cv = lazy(() => import('./pages/Cv'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -29,12 +30,12 @@ const LEGACY: Record<string, string> = {
  * Scroll position on navigation.
  *
  * Without a hash this is the usual "start at the top". With one it has to
- * survive a route that has not rendered yet: /#experience from any other page
- * mounts a lazily loaded Home chunk, so the target element does not exist on
+ * survive a route that has not rendered yet: /cv#education from any other page
+ * mounts a lazily loaded CV chunk, so the target element does not exist on
  * the frame the URL changes. Polling a bounded number of frames covers the
  * chunk fetch without ever looping forever on a hash that matches nothing.
  *
- * Focus moves with the scroll, so a keyboard user who follows Experience
+ * Focus moves with the scroll, so a keyboard user who follows a section link
  * continues from that section instead of from the top of the document.
  */
 function ScrollManager() {
@@ -86,9 +87,11 @@ function Layout() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const legacy = LEGACY[pathname] ?? (pathname.startsWith('/blog/') ? '/projects' : null);
   if (legacy) return <Navigate to={legacy} replace />;
+  if (pathname === '/' && hash === '#experience') return <Navigate to="/experience" replace />;
+  if (pathname === '/' && hash === '#selected-work') return <Navigate to="/projects" replace />;
 
   return (
     <>
@@ -105,6 +108,7 @@ export default function App() {
         />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/experience" element={<Experience />} />
           <Route path="/cv" element={<Cv />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<Article />} />
